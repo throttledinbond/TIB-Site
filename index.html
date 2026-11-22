@@ -346,6 +346,16 @@ a{color:inherit;text-decoration:none;}
  transition:border-color .2s,color .2s;white-space:nowrap;
 }
 .btn-ghost:hover{border-color:var(--gold);color:var(--gold);}
+/* Aged In Grain band: deliberately quiet, no price */
+.aig-band{max-width:1040px;margin:0 auto;display:flex;align-items:center;gap:clamp(16px,3vw,32px);}
+.aig-bag{width:clamp(72px,9vw,96px);height:auto;flex-shrink:0;filter:drop-shadow(0 10px 18px rgba(0,0,0,.45));}
+.aig-copy{flex:1;min-width:0;}
+.aig-head{max-width:1040px;margin:0 auto clamp(14px,2.2vh,20px);padding-bottom:10px;border-bottom:1px solid var(--charcoal3);font-size:clamp(13px,1.5vw,15px);font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);}
+.aig-title{font-size:clamp(16px,2vw,19px);font-weight:700;color:var(--cream);margin:4px 0 4px;}
+.aig-text{font-size:13px;color:var(--cream3);line-height:1.5;margin:0;}
+.aig-lockup{display:block;width:clamp(200px,30vw,340px);height:auto;}
+.aig-btn{text-decoration:none;display:inline-flex;align-items:center;}
+@media (max-width:640px){.aig-band{flex-wrap:wrap;}.aig-btn{width:100%;justify-content:center;}}
 
 /* Scroll indicator */
 .hero-scroll{
@@ -3045,6 +3055,20 @@ async function faqLoad(){
 faqLoad();
 </script>
 
+<!-- ══ AGED IN GRAIN (sister brand, low-key band) ══ -->
+<section id="aig-band" class="section" style="min-height:auto;border-top:1px solid var(--charcoal3);">
+ <div class="section-inner" style="padding-top:clamp(22px,3.5vh,34px);padding-bottom:clamp(22px,3.5vh,34px);">
+ <div class="aig-head">Also from THROTTLED&#8482;</div>
+ <div class="aig-band">
+ <img class="aig-bag" src="/brand/agedingrain-bag-sm.png" alt="Aged In Grain coffee bag" loading="lazy" width="120" height="180">
+ <div class="aig-copy">
+ <img class="aig-lockup" src="/brand/agedingrain-lockup.png" alt="Aged In Grain&#8482; Bourbon Barrel Aged Coffee" width="720" height="149" loading="lazy">
+ </div>
+ <a class="btn-ghost aig-btn" href="https://agedingrain.com/?utm_source=throttledspirits&amp;utm_medium=referral&amp;utm_campaign=aig_band" target="_blank" rel="noopener noreferrer" onclick="trackEvent('aig_click',{location:'band'})">Shop Aged In Grain &rarr;</a>
+ </div>
+ </div>
+</section>
+
 <footer id="footer">
  <div class="footer-inner">
  <div class="footer-top">
@@ -3080,6 +3104,7 @@ faqLoad();
  <span class="footer-link" onclick="openPartners()">Trade &amp; Partners</span>
  <span class="footer-link" onclick="openCreators()">Creators &amp; Media</span>
  <span class="footer-link" onclick="faqLoad();openModal('faq-modal')">FAQ</span>
+ <a class="footer-link" href="https://agedingrain.com/?utm_source=throttledspirits&amp;utm_medium=referral&amp;utm_campaign=aig_footer" target="_blank" rel="noopener noreferrer" style="text-decoration:none;" onclick="trackEvent('aig_click',{location:'footer'})">Aged In Grain&#8482; Coffee</a>
  </div>
  </div>
  <div>
