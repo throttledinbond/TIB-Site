@@ -686,6 +686,12 @@ a{color:inherit;text-decoration:none;}
 #home .bc-stat-v{font-size:14px;}
 #home .limited-pill{margin-top:4px;}
 #home .bottle-card-ribbon{top:14px;}
+/* Low-stock flag: shows when Bourbon Outfitter has LOW_STOCK.threshold or fewer bottles */
+.low-stock-flag{position:absolute;top:40px;left:0;z-index:11;background:var(--rust);color:#F4EEE3;font-size:10.5px;font-weight:800;letter-spacing:.04em;padding:5px 10px;box-shadow:0 2px 10px rgba(0,0,0,.5);animation:lowStockPulse 2.2s ease-in-out infinite;white-space:nowrap;}
+@keyframes lowStockPulse{0%,100%{filter:brightness(1);}50%{filter:brightness(1.25);}}
+@media(max-width:760px){.low-stock-flag{top:30px;font-size:8.5px;padding:3px 7px;letter-spacing:.02em;}}
+.cart-low-stock{display:inline-block;margin-top:4px;font-size:11px;font-weight:800;letter-spacing:.03em;color:#F4EEE3;background:var(--rust);padding:2px 6px;border-radius:2px;}
+
 @keyframes hwpulse-plain{0%,100%{transform:translateY(0);}45%{transform:translateY(-9px);}}
 /* Report strip below the hero */
 .hw-report-wrap{position:relative;z-index:2;background:var(--charcoal2);}
@@ -1935,6 +1941,7 @@ var _supabase = supabase.createClient('https://pzbfwzikctpyszthwpvt.supabase.co'
    <div class="bottle-grid">
 
     <div class="bottle-card" onclick="openBottle(0)" id="bottle-card-0">
+    <div class="low-stock-flag js-low-stock" data-series="FS" style="display:none;"></div>
     <div class="bottle-card-ribbon">Founders Select</div>
     <div class="bottle-card-img-wrap">
     <img class="bottle-card-img" src="https://raw.githubusercontent.com/throttledinbond/TIB-site/main/FS_G1_Render.png" alt="Founders Select" loading="lazy" crossorigin="anonymous">
@@ -1949,6 +1956,7 @@ var _supabase = supabase.createClient('https://pzbfwzikctpyszthwpvt.supabase.co'
     </div>
 
     <div class="bottle-card" onclick="openBottle(1)" id="bottle-card-1">
+    <div class="low-stock-flag js-low-stock" data-series="CS" style="display:none;"></div>
     <div class="bottle-card-ribbon" style="background:var(--charcoal4);color:var(--cream);">Collection Series</div>
     <div class="bottle-card-img-wrap">
     <img class="bottle-card-img" src="https://raw.githubusercontent.com/throttledinbond/TIB-site/main/CS_G1_Render.png" alt="Collection Series" loading="lazy" crossorigin="anonymous">
@@ -4238,6 +4246,43 @@ function boApplyAvailability() {
 }
 window.addEventListener('load', boCheckAvailability);
 
+// ── LOW-STOCK FLAG ──
+// Reads the stock count Bourbon Outfitter's own product page shows ("Hurry! Only N units left in stock!").
+// When a bottle has threshold or fewer left, a "Hurry" flag appears on its card and in the order builder.
+var LOW_STOCK = { threshold: 10, section: 'template--17346012807473__main', counts: {} };
+function lowStockFetch(series) {
+  var url = RETAIL.bottleUrls[series]; if (!url) return Promise.resolve(null);
+  return fetch(url + '?sections=' + encodeURIComponent(LOW_STOCK.section), { credentials: 'omit' })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (j) {
+      var html = j && j[LOW_STOCK.section]; if (typeof html !== 'string') return null;
+      var v = String(RETAIL.variants[series] || '');
+      var m = new RegExp('id="variant-' + v + '"[^>]*data-stock="(-?\\d+)"').exec(html) || /data-stock="(-?\d+)"/.exec(html);
+      return m ? parseInt(m[1], 10) : null;
+    }).catch(function () { return null; });
+}
+function lowStockLabel(n) { return 'Hurry! Only ' + n + ' Left In Stock!'; }
+function lowStockIs(series) { var n = LOW_STOCK.counts[series]; return typeof n === 'number' && n > 0 && n <= LOW_STOCK.threshold; }
+function lowStockApply() {
+  document.querySelectorAll('.js-low-stock').forEach(function (el) {
+    var s = el.getAttribute('data-series');
+    if (lowStockIs(s)) { el.textContent = lowStockLabel(LOW_STOCK.counts[s]); el.style.display = ''; }
+    else { el.style.display = 'none'; }
+  });
+}
+function lowStockCheck() {
+  var cache = null;
+  try { cache = JSON.parse(sessionStorage.getItem('thr_low_stock') || 'null'); } catch (e) {}
+  if (cache && cache.t && (Date.now() - cache.t) < 10 * 60 * 1000 && cache.c) { LOW_STOCK.counts = cache.c; lowStockApply(); return; }
+  Promise.all([lowStockFetch('FS'), lowStockFetch('CS')]).then(function (r) {
+    LOW_STOCK.counts = { FS: r[0], CS: r[1] };
+    try { sessionStorage.setItem('thr_low_stock', JSON.stringify({ t: Date.now(), c: LOW_STOCK.counts })); } catch (e) {}
+    lowStockApply();
+    ['FS', 'CS'].forEach(function (s) { if (lowStockIs(s)) trackEvent('low_stock_flag_shown', { series: s, count: LOW_STOCK.counts[s] }); });
+  });
+}
+window.addEventListener('load', function () { setTimeout(lowStockCheck, 600); });
+
 // ── CASE SHIPPING PROMO ──
 // $10/case shipping is applied automatically at Bourbon Outfitter checkout on 6-bottle orders (no code).
 // Set endsAt to the offer's end date (it auto-hides after). Set active:false to turn it off entirely.
@@ -4296,7 +4341,7 @@ function cartRender(){
     if (!boLive(s) || !cartVariant(s)) return;
     html += '<div class="cart-row">' +
       '<img class="cart-row-img" src="' + imgMap[s] + '" alt="' + names[s] + '" crossorigin="anonymous">' +
-      '<div class="cart-row-info"><div class="cart-row-name">' + names[s] + '</div><div class="cart-row-price">$' + cartPrice(s).toFixed(2) + ' each</div></div>' +
+      '<div class="cart-row-info"><div class="cart-row-name">' + names[s] + '</div><div class="cart-row-price">$' + cartPrice(s).toFixed(2) + ' each</div>' + (typeof lowStockIs === 'function' && lowStockIs(s) ? '<div class="cart-low-stock">' + lowStockLabel(LOW_STOCK.counts[s]) + '</div>' : '') + '</div>' +
       '<div class="cart-stepper"><button class="cart-step-btn" onclick="cartAdjust(\'' + s + '\',-1)">&minus;</button>' +
       '<span class="cart-qty" id="cart-qty-' + s + '">' + (_cartQty[s]||0) + '</span>' +
       '<button class="cart-step-btn" onclick="cartAdjust(\'' + s + '\',1)">+</button></div>' +
