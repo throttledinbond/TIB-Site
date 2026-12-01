@@ -351,6 +351,45 @@ a{color:inherit;text-decoration:none;}
 .aig-bag{width:clamp(72px,9vw,96px);height:auto;flex-shrink:0;filter:drop-shadow(0 10px 18px rgba(0,0,0,.45));}
 .aig-copy{flex:1;min-width:0;}
 .aig-head{max-width:1040px;margin:0 auto clamp(14px,2.2vh,20px);padding-bottom:10px;border-bottom:1px solid var(--charcoal3);font-size:clamp(13px,1.5vw,15px);font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);}
+/* Merch row: compact horizontal strip */
+.mr-head{max-width:1040px;margin:0 auto 14px;padding-bottom:10px;border-bottom:1px solid var(--charcoal3);display:flex;justify-content:space-between;align-items:baseline;font-size:clamp(13px,1.5vw,15px);font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);}
+.mr-all{font-size:11px;letter-spacing:.16em;color:var(--cream3);text-decoration:none;}
+.mr-all:hover{color:var(--gold);}
+.mr-wrap{position:relative;max-width:1040px;margin:0 auto;}
+.mr-track{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:2px;}
+.mr-track::-webkit-scrollbar{display:none;}
+.mr-card{flex:0 0 132px;scroll-snap-align:start;text-decoration:none;color:var(--cream);display:flex;flex-direction:column;gap:4px;}
+.mr-img{display:block;width:132px;height:132px;background:#EDEAE4;border-radius:3px;overflow:hidden;border:1px solid var(--charcoal3);transition:border-color .2s;}
+.mr-img img{width:100%;height:100%;object-fit:cover;display:block;}
+.mr-card:hover .mr-img{border-color:var(--gold);}
+.mr-name{font-size:12px;font-weight:600;line-height:1.3;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.mr-price{font-size:11.5px;color:var(--cream3);}
+.mr-arrow{position:absolute;top:50px;z-index:2;width:32px;height:32px;border-radius:50%;border:1px solid var(--charcoal4);background:rgba(26,25,23,.9);color:var(--cream);font-size:20px;line-height:1;cursor:pointer;}
+.mr-arrow:hover{border-color:var(--gold);color:var(--gold);}
+.mr-prev{left:-14px;}.mr-next{right:-14px;}
+@media (max-width:640px){.mr-arrow{display:none;}.mr-card{flex-basis:112px;}.mr-img{width:112px;height:112px;}}
+.mr-layout{max-width:1040px;margin:0 auto;display:flex;gap:clamp(16px,2.5vw,28px);align-items:stretch;}
+.mr-feat{flex:0 0 auto;display:flex;gap:16px;align-items:center;text-decoration:none;color:var(--cream);background:var(--charcoal2);border:1px solid var(--charcoal3);border-radius:4px;padding:12px 18px 12px 12px;transition:border-color .2s;}
+.mr-feat:hover{border-color:var(--gold);}
+.mr-feat-img{display:block;width:150px;height:150px;border-radius:3px;overflow:hidden;flex-shrink:0;}
+.mr-feat-img img{width:100%;height:100%;object-fit:cover;display:block;}
+.mr-feat-body{display:flex;flex-direction:column;gap:6px;min-width:0;}
+.mr-feat-tag{align-self:flex-start;font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--charcoal);background:var(--gold);padding:3px 8px;border-radius:2px;}
+.mr-feat-lockup{width:190px;height:auto;display:block;margin:4px 0 2px;}
+.mr-feat-sub{font-size:12px;color:var(--cream3);}
+.mr-feat-price{font-size:14px;font-weight:700;color:var(--cream);}
+.mr-feat-cta{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);}
+.mr-rest{flex:1;min-width:0;}
+.mr-sub{font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--cream3);margin-bottom:10px;}
+.mr-rest .mr-wrap{max-width:none;}
+.mr-rest .mr-arrow{top:56px;}
+.mr-img{position:relative;}
+.mr-soon{cursor:default;}
+.mr-soon:hover .mr-img{border-color:var(--charcoal3);}
+.mr-soon-tag{position:absolute;left:6px;top:6px;z-index:1;font-size:9.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--cream);background:rgba(26,25,23,.85);padding:3px 6px;border-radius:2px;}
+.mr-rest .mr-card{flex-basis:142px;}.mr-rest .mr-img{width:142px;height:142px;}
+@media (max-width:640px){.mr-rest .mr-card{flex-basis:124px;}.mr-rest .mr-img{width:124px;height:124px;}}
+@media (max-width:860px){.mr-layout{flex-direction:column;}.mr-feat{align-self:stretch;}.mr-feat-img{width:120px;height:120px;}.mr-feat-lockup{width:170px;}}
 .aig-title{font-size:clamp(16px,2vw,19px);font-weight:700;color:var(--cream);margin:4px 0 4px;}
 .aig-text{font-size:13px;color:var(--cream3);line-height:1.5;margin:0;}
 .aig-lockup{display:block;width:clamp(200px,30vw,340px);height:auto;}
@@ -3055,17 +3094,32 @@ async function faqLoad(){
 faqLoad();
 </script>
 
-<!-- ══ AGED IN GRAIN (sister brand, low-key band) ══ -->
-<section id="aig-band" class="section" style="min-height:auto;border-top:1px solid var(--charcoal3);">
- <div class="section-inner" style="padding-top:clamp(22px,3.5vh,34px);padding-bottom:clamp(22px,3.5vh,34px);">
- <div class="aig-head">Also from THROTTLED&#8482;</div>
- <div class="aig-band">
- <img class="aig-bag" src="/brand/agedingrain-bag-sm.png" alt="Aged In Grain coffee bag" loading="lazy" width="120" height="180">
- <div class="aig-copy">
- <img class="aig-lockup" src="/brand/agedingrain-lockup.png" alt="Aged In Grain&#8482; Bourbon Barrel Aged Coffee" width="720" height="149" loading="lazy">
+<!-- ══ MERCH ROW (compact, no menu item) ══ -->
+<section id="merch-row" class="section" style="min-height:auto;border-top:1px solid var(--charcoal3);">
+ <div class="section-inner" style="padding-top:clamp(22px,3.5vh,34px);padding-bottom:clamp(18px,3vh,28px);">
+ <div class="mr-head"><span>More from THROTTLED&#8482;</span></div>
+ <div class="mr-layout">
+<a class="mr-feat" href="https://agedingrain.com/?utm_source=throttledspirits&amp;utm_medium=referral&amp;utm_campaign=merch_featured" target="_blank" rel="noopener noreferrer" onclick="trackEvent('aig_click',{location:'merch_featured'})">
+ <span class="mr-feat-img"><img src="https://cdn.shopify.com/s/files/1/0734/9672/3542/files/guatemala-bag-dark.jpg?width=480" alt="Aged In Grain Coffee" loading="lazy"></span>
+ <span class="mr-feat-body"><span class="mr-feat-tag">Featured</span><img class="mr-feat-lockup" src="/brand/agedingrain-lockup.png" alt="Aged In Grain&#8482; Bourbon Barrel Aged Coffee" loading="lazy"><span class="mr-feat-sub">Single-Origin Guatemala &middot; Whole Bean</span><span class="mr-feat-price">$20.00</span><span class="mr-feat-cta">Shop now &rarr;</span></span>
+ </a>
+ <div class="mr-rest"> <div class="mr-wrap"><button class="mr-arrow mr-prev" aria-label="Scroll left" onclick="document.getElementById('mr-track').scrollBy({left:-480,behavior:'smooth'})">&#8249;</button>
+ <div class="mr-track" id="mr-track">
+<div class="mr-card mr-soon"><span class="mr-img"><span class="mr-soon-tag">Coming soon</span><img src="https://cdn.shopify.com/s/files/1/0734/9672/3542/files/1720054226621087138_2048.jpg?width=320" alt="THROTTLED Tee" loading="lazy"></span><span class="mr-name">THROTTLED Tee</span><span class="mr-price">$40.00</span></div>
+<div class="mr-card mr-soon"><span class="mr-img"><span class="mr-soon-tag">Coming soon</span><img src="https://cdn.shopify.com/s/files/1/0734/9672/3542/files/7222868922860275694_2048.jpg?width=320" alt="Boxy Tee" loading="lazy"></span><span class="mr-name">Boxy Tee</span><span class="mr-price">$42.00</span></div>
+<div class="mr-card mr-soon"><span class="mr-img"><span class="mr-soon-tag">Coming soon</span><img src="https://cdn.shopify.com/s/files/1/0734/9672/3542/files/44802130899840110_2048.jpg?width=320" alt="Crewneck Sweatshirt" loading="lazy"></span><span class="mr-name">Crewneck Sweatshirt</span><span class="mr-price">$58.00</span></div>
+<div class="mr-card mr-soon"><span class="mr-img"><span class="mr-soon-tag">Coming soon</span><img src="https://cdn.shopify.com/s/files/1/0734/9672/3542/files/9170873176469321018_2048.jpg?width=320" alt="Letterman Jacket" loading="lazy"></span><span class="mr-name">Letterman Jacket</span><span class="mr-price">$110.00</span></div>
+<div class="mr-card mr-soon"><span class="mr-img"><span class="mr-soon-tag">Coming soon</span><img src="https://cdn.shopify.com/s/files/1/0734/9672/3542/files/12164872513643785190_2048.jpg?width=320" alt="Dad Cap" loading="lazy"></span><span class="mr-name">Dad Cap</span><span class="mr-price">$34.00</span></div>
+<div class="mr-card mr-soon"><span class="mr-img"><span class="mr-soon-tag">Coming soon</span><img src="https://cdn.shopify.com/s/files/1/0734/9672/3542/files/15641240536812025497_2048.jpg?width=320" alt="Trucker Cap · White Logo" loading="lazy"></span><span class="mr-name">Trucker Cap · White Logo</span><span class="mr-price">$35.00</span></div>
+<div class="mr-card mr-soon"><span class="mr-img"><span class="mr-soon-tag">Coming soon</span><img src="https://cdn.shopify.com/s/files/1/0734/9672/3542/files/20260810170841-1f194de2-2c91-60f2-9abd-bed031a56085.png?width=320" alt="Foam Trucker · Black Logo" loading="lazy"></span><span class="mr-name">Foam Trucker · Black Logo</span><span class="mr-price">$35.00</span></div>
+<div class="mr-card mr-soon"><span class="mr-img"><span class="mr-soon-tag">Coming soon</span><img src="https://cdn.shopify.com/s/files/1/0734/9672/3542/files/5283176539503037184_2048.jpg?width=320" alt="Denim Hat" loading="lazy"></span><span class="mr-name">Denim Hat</span><span class="mr-price">$40.00</span></div>
+<div class="mr-card mr-soon"><span class="mr-img"><span class="mr-soon-tag">Coming soon</span><img src="https://cdn.shopify.com/s/files/1/0734/9672/3542/files/14475586026113754184_2048.jpg?width=320" alt="Whiskey Glass" loading="lazy"></span><span class="mr-name">Whiskey Glass</span><span class="mr-price">$24.00</span></div>
+<div class="mr-card mr-soon"><span class="mr-img"><span class="mr-soon-tag">Coming soon</span><img src="https://cdn.shopify.com/s/files/1/0734/9672/3542/files/9025109162195184386_2048.jpg?width=320" alt="20oz Tumbler" loading="lazy"></span><span class="mr-name">20oz Tumbler</span><span class="mr-price">$23.30</span></div>
+<div class="mr-card mr-soon"><span class="mr-img"><span class="mr-soon-tag">Coming soon</span><img src="https://cdn.shopify.com/s/files/1/0734/9672/3542/files/18412008792338506340_2048.jpg?width=320" alt="Sherpa Blanket" loading="lazy"></span><span class="mr-name">Sherpa Blanket</span><span class="mr-price">$65.00</span></div>
+<div class="mr-card mr-soon"><span class="mr-img"><span class="mr-soon-tag">Coming soon</span><img src="https://cdn.shopify.com/s/files/1/0734/9672/3542/files/7405345829335571805_2048.jpg?width=320" alt="Bib Apron" loading="lazy"></span><span class="mr-name">Bib Apron</span><span class="mr-price">$38.00</span></div>
  </div>
- <a class="btn-ghost aig-btn" href="https://agedingrain.com/?utm_source=throttledspirits&amp;utm_medium=referral&amp;utm_campaign=aig_band" target="_blank" rel="noopener noreferrer" onclick="trackEvent('aig_click',{location:'band'})">Shop Aged In Grain &rarr;</a>
- </div>
+ <button class="mr-arrow mr-next" aria-label="Scroll right" onclick="document.getElementById('mr-track').scrollBy({left:480,behavior:'smooth'})">&#8250;</button></div>
+ </div></div>
  </div>
 </section>
 
