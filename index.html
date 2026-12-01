@@ -402,6 +402,22 @@ a{color:inherit;text-decoration:none;}
 .mc-fab{position:fixed;right:20px;bottom:20px;z-index:8000;display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:30px;border:0;background:var(--gold);color:var(--charcoal);font:inherit;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.45);}
 .mc-fab b{background:var(--charcoal);color:var(--gold-lt);border-radius:10px;padding:1px 7px;font-size:11px;}
 @media (max-width:720px){.mx-grid{grid-template-columns:minmax(0,1fr);}.mx-main{aspect-ratio:auto;height:42vh;object-fit:contain;}.mx-info{padding:20px;}.mx-overlay{padding:0;align-items:flex-end;}.mx-panel{max-height:94vh;border-radius:10px 10px 0 0;}}
+.mx-nav{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 60px 10px 14px;border-bottom:1px solid var(--charcoal3);background:var(--charcoal);position:sticky;top:0;z-index:1;}
+.mx-back{background:none;border:0;color:var(--cream3);font:inherit;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;padding:6px 4px;}
+.mx-back:hover{color:var(--gold);}
+.mx-step{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--cream3);}
+.mx-step button{width:30px;height:30px;border-radius:50%;border:1px solid var(--charcoal4);background:none;color:var(--cream);font-size:18px;line-height:1;cursor:pointer;}
+.mx-step button:hover{border-color:var(--gold);color:var(--gold);}
+.mx-shop{padding:24px 24px 28px;}
+.mx-shop-head{padding-right:44px;margin-bottom:18px;display:flex;flex-direction:column;gap:6px;}
+.mx-shop-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px;}
+.mx-tile{display:flex;flex-direction:column;gap:4px;text-align:left;background:none;border:0;padding:0;color:var(--cream);font:inherit;cursor:pointer;}
+.mx-tile-img{display:block;aspect-ratio:1/1;border-radius:3px;overflow:hidden;background:#EDEAE4;border:1px solid var(--charcoal3);transition:border-color .2s;}
+.mx-tile:hover .mx-tile-img{border-color:var(--gold);}
+.mx-tile-img img{width:100%;height:100%;object-fit:cover;display:block;}
+.mx-tile-name{font-size:13px;font-weight:600;margin-top:6px;}
+.mx-tile-price{font-size:12px;color:var(--cream3);}
+@media (max-width:720px){.mx-shop-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}.mx-shop{padding:18px 16px 24px;}}
 /* Merch row: compact horizontal strip */
 .mr-head{max-width:1040px;margin:0 auto 14px;padding-bottom:10px;border-bottom:1px solid var(--charcoal3);display:flex;justify-content:space-between;align-items:baseline;font-size:clamp(13px,1.5vw,15px);font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);}
 .mr-all{font-size:11px;letter-spacing:.16em;color:var(--cream3);text-decoration:none;}
@@ -3148,7 +3164,7 @@ faqLoad();
 <!-- ══ MERCH ROW (compact, no menu item) ══ -->
 <section id="merch-row" class="section" style="min-height:auto;border-top:1px solid var(--charcoal3);">
  <div class="section-inner" style="padding-top:clamp(22px,3.5vh,34px);padding-bottom:clamp(18px,3vh,28px);">
- <div class="mr-head"><span>More from THROTTLED&#8482;</span><a class="mr-all" href="https://cehtfv-np.myshopify.com/collections/all" onclick="document.getElementById('mr-track').scrollIntoView({behavior:'smooth',block:'center'});return false;">Shop all &rarr;</a></div>
+ <div class="mr-head"><span>More from THROTTLED&#8482;</span><a class="mr-all" href="https://cehtfv-np.myshopify.com/collections/all" onclick="return merchShop()">Shop all &rarr;</a></div>
  <div class="mr-layout">
 <a class="mr-feat" href="https://cehtfv-np.myshopify.com/products/aged-in-grain-guatemala" onclick="return merchOpen('aged-in-grain-guatemala')">
  <span class="mr-feat-img"><img src="https://cdn.shopify.com/s/files/1/0734/9672/3542/files/guatemala-bag-dark.jpg?width=480" alt="Aged In Grain Coffee" loading="lazy"></span>
@@ -3507,6 +3523,38 @@ function merchLock(on) { document.body.style.overflow = on ? 'hidden' : ''; }
 var MX_PRODUCT_Q = 'query($h:String!){product(handle:$h){id title handle description descriptionHtml productType vendor ' +
   'images(first:12){nodes{url altText}} options{name values} ' +
   'variants(first:100){nodes{id title availableForSale price{amount} image{url} selectedOptions{name value}}}}}';
+function merchList() {
+  // Curated order = the order of the merch row on the page (featured coffee first).
+  var out = [];
+  document.querySelectorAll('#merch-row [onclick^="return merchOpen("]').forEach(function (el) {
+    var m = /merchOpen\('([a-z0-9-]+)'\)/.exec(el.getAttribute('onclick') || ''); if (!m) return;
+    var img = el.querySelector('img'), nm = el.querySelector('.mr-name'), pr = el.querySelector('.mr-price,.mr-feat-price');
+    out.push({ h: m[1], img: img ? img.getAttribute('src') : '', name: nm ? nm.textContent : (img ? img.alt : m[1]), price: pr ? pr.textContent : '' });
+  });
+  return out;
+}
+function merchShop() {
+  var ov = document.getElementById('mx-overlay'), body = document.getElementById('mx-body');
+  ov.classList.add('open'); ov.setAttribute('aria-hidden', 'false'); merchLock(true);
+  var list = merchList();
+  trackEvent('merch_shop_all', { items: list.length });
+  body.innerHTML = '<div class="mx-shop"><div class="mx-shop-head"><div class="mx-eyebrow">More from THROTTLED&#8482;</div><h3 class="mx-title" id="mx-title">The Shop</h3></div>' +
+    '<div class="mx-shop-grid">' + list.map(function (it) {
+      return '<button class="mx-tile" onclick="merchOpen(\'' + fbEscape(it.h) + '\')"><span class="mx-tile-img"><img src="' + safeUrl(it.img) + '" alt="" loading="lazy"></span>' +
+        '<span class="mx-tile-name">' + fbEscape(it.name) + '</span><span class="mx-tile-price">' + fbEscape(it.price) + '</span></button>';
+    }).join('') + '</div></div>';
+  body.scrollTop = 0; ov.querySelector('.mx-panel').scrollTop = 0;
+  return false;
+}
+function merchNavBar(handle) {
+  var list = merchList(), i = -1;
+  list.forEach(function (it, k) { if (it.h === handle) i = k; });
+  var prev = i > 0 ? list[i - 1].h : list[list.length - 1].h, next = i > -1 && i < list.length - 1 ? list[i + 1].h : list[0].h;
+  return '<div class="mx-nav"><button class="mx-back" onclick="merchShop()">&larr; All products</button>' +
+    '<span class="mx-step"><button onclick="merchOpen(\'' + fbEscape(prev) + '\')" aria-label="Previous product">&#8249;</button>' +
+    '<span>' + (i + 1) + ' / ' + list.length + '</span>' +
+    '<button onclick="merchOpen(\'' + fbEscape(next) + '\')" aria-label="Next product">&#8250;</button></span></div>';
+}
 function merchOpen(handle) {
   var ov = document.getElementById('mx-overlay'), body = document.getElementById('mx-body');
   body.innerHTML = '<div class="mx-loading">Loading&hellip;</div>';
@@ -3516,6 +3564,7 @@ function merchOpen(handle) {
     var p = d && d.data && d.data.product;
     if (!p) { body.innerHTML = '<div class="mx-loading">This item isn’t available right now.</div>'; return; }
     _mx = { p: p, sel: {}, qty: 1, img: 0 };
+    var pnl = document.querySelector('#mx-overlay .mx-panel'); if (pnl) pnl.scrollTop = 0;
     var first = p.variants.nodes.filter(function (v) { return v.availableForSale; })[0] || p.variants.nodes[0];
     (first.selectedOptions || []).forEach(function (o) { _mx.sel[o.name] = o.value; });
     merchRender();
@@ -3554,7 +3603,7 @@ function merchRender() {
   var main = imgs[_mx.img] || imgs[0];
   var opts = (p.options || []).filter(function (o) { return !(o.values.length === 1 && /^default title$/i.test(o.values[0])); });
   var isCoffee = /coffee/i.test(p.productType || '') || p.handle === 'aged-in-grain-guatemala';
-  var h = '<div class="mx-grid"><div class="mx-media">' +
+  var h = merchNavBar(p.handle) + '<div class="mx-grid"><div class="mx-media">' +
     (main ? '<img class="mx-main" src="' + safeUrl(main.url + (main.url.indexOf('?') > -1 ? '&' : '?') + 'width=900') + '" alt="' + fbEscape(main.altText || p.title) + '">' : '') +
     (imgs.length > 1 ? '<div class="mx-thumbs">' + imgs.slice(0, 10).map(function (im, i) {
       return '<button class="' + (i === _mx.img ? 'on' : '') + '" onclick="_mx.img=' + i + ';merchRender()" aria-label="Image ' + (i + 1) + '"><img src="' + safeUrl(im.url + (im.url.indexOf('?') > -1 ? '&' : '?') + 'width=140') + '" alt=""></button>';
