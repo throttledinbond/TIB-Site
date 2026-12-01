@@ -360,6 +360,12 @@ a{color:inherit;text-decoration:none;}
 .mx-loading{padding:80px 20px;text-align:center;color:var(--cream3);letter-spacing:.14em;text-transform:uppercase;font-size:12px;}
 .mx-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);}
 .mx-media{background:var(--charcoal2);}
+.mx-stage{position:relative;}
+.mx-img-nav{position:absolute;top:50%;transform:translateY(-50%);z-index:1;width:40px;height:40px;border-radius:50%;border:1px solid rgba(0,0,0,.15);background:rgba(26,25,23,.78);color:var(--cream);font-size:22px;line-height:1;cursor:pointer;}
+.mx-img-nav:hover{background:var(--charcoal);color:var(--gold);}
+.mx-img-nav.prev{left:10px;}.mx-img-nav.next{right:10px;}
+.mx-img-count{position:absolute;left:10px;bottom:10px;z-index:1;font-size:11px;font-weight:700;letter-spacing:.1em;color:var(--cream);background:rgba(26,25,23,.78);padding:3px 8px;border-radius:10px;}
+
 .mx-main{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;background:#EDEAE4;}
 .mx-thumbs{display:flex;gap:6px;padding:8px;overflow-x:auto;background:var(--charcoal2);}
 .mx-thumbs button{flex:0 0 56px;height:56px;padding:0;border:1px solid var(--charcoal4);border-radius:3px;overflow:hidden;cursor:pointer;background:#EDEAE4;}
@@ -3583,6 +3589,7 @@ function merchOpen(handle) {
     var pnl = document.querySelector('#mx-overlay .mx-panel'); if (pnl) pnl.scrollTop = 0;
     var first = p.variants.nodes.filter(function (v) { return v.availableForSale; })[0] || p.variants.nodes[0];
     (first.selectedOptions || []).forEach(function (o) { _mx.sel[o.name] = o.value; });
+    merchSyncImg();
     merchRender();
   }).catch(function () { body.innerHTML = '<div class="mx-loading">Couldn’t load this item. Please try again.</div>'; });
   return false;
@@ -3615,12 +3622,12 @@ function merchValueOk(name, value) {
 function merchRender() {
   var p = _mx.p, v = merchVariant();
   var imgs = p.images.nodes.slice();
-  if (v && v.image) { var vi = -1; imgs.forEach(function (im, i) { if (im.url === v.image.url) vi = i; }); if (vi >= 0) _mx.img = vi; }
+  if (_mx.img >= imgs.length) _mx.img = 0;
   var main = imgs[_mx.img] || imgs[0];
   var opts = (p.options || []).filter(function (o) { return !(o.values.length === 1 && /^default title$/i.test(o.values[0])); });
   var isCoffee = /coffee/i.test(p.productType || '') || p.handle === 'aged-in-grain-guatemala';
   var h = merchNavBar(p.handle) + '<div class="mx-grid"><div class="mx-media">' +
-    (main ? '<img class="mx-main" src="' + safeUrl(main.url + (main.url.indexOf('?') > -1 ? '&' : '?') + 'width=900') + '" alt="' + fbEscape(main.altText || p.title) + '">' : '') +
+    (main ? '<div class="mx-stage" id="mx-stage">' + (imgs.length > 1 ? '<button class="mx-img-nav prev" onclick="merchImg(-1)" aria-label="Previous photo">&#8249;</button><button class="mx-img-nav next" onclick="merchImg(1)" aria-label="Next photo">&#8250;</button><span class="mx-img-count">' + (_mx.img + 1) + ' / ' + imgs.length + '</span>' : '') + '<img class="mx-main" src="' + safeUrl(main.url + (main.url.indexOf('?') > -1 ? '&' : '?') + 'width=900') + '" alt="' + fbEscape(main.altText || p.title) + '"></div>' : '') +
     (imgs.length > 1 ? '<div class="mx-thumbs">' + imgs.slice(0, 10).map(function (im, i) {
       return '<button class="' + (i === _mx.img ? 'on' : '') + '" onclick="_mx.img=' + i + ';merchRender()" aria-label="Image ' + (i + 1) + '"><img src="' + safeUrl(im.url + (im.url.indexOf('?') > -1 ? '&' : '?') + 'width=140') + '" alt=""></button>';
     }).join('') + '</div>' : '') +
@@ -3641,6 +3648,22 @@ function merchRender() {
     (merchDescText(p) ? '<div class="mx-desc">' + fbEscape(merchDescText(p)) + '</div>' : '') +
     '</div></div>';
   document.getElementById('mx-body').innerHTML = h;
+  var on = document.querySelector('.mx-thumbs button.on'); if (on && on.scrollIntoView) on.scrollIntoView({ block: 'nearest', inline: 'center' });
+  var st = document.getElementById('mx-stage');
+  if (st) {
+    var x0 = null;
+    st.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+    st.addEventListener('touchend', function (e) { if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 40) merchImg(dx < 0 ? 1 : -1); });
+  }
+}
+function merchSyncImg() {
+  var v = merchVariant(); if (!v || !v.image || !_mx.p) return;
+  var base = function (u) { return String(u || '').split('?')[0]; };
+  _mx.p.images.nodes.forEach(function (im, i) { if (base(im.url) === base(v.image.url)) _mx.img = i; });
+}
+function merchImg(d) {
+  var n = _mx.p ? _mx.p.images.nodes.length : 0; if (!n) return;
+  _mx.img = (_mx.img + d + n) % n; merchRender();
 }
 function merchPick(oi, vi) {
   var opts = (_mx.p.options || []).filter(function (o) { return !(o.values.length === 1 && /^default title$/i.test(o.values[0])); });
@@ -3649,6 +3672,7 @@ function merchPick(oi, vi) {
     var fit = _mx.p.variants.nodes.filter(function (v) { return v.availableForSale && v.selectedOptions.some(function (so) { return so.name === o.name && so.value === o.values[vi]; }); })[0];
     if (fit) fit.selectedOptions.forEach(function (so) { _mx.sel[so.name] = so.value; });
   }
+  merchSyncImg();
   merchRender();
 }
 function merchQty(d) { _mx.qty = Math.max(1, Math.min(20, _mx.qty + d)); merchRender(); }
