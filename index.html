@@ -2842,6 +2842,56 @@ var _supabase = supabase.createClient('https://pzbfwzikctpyszthwpvt.supabase.co'
 <style>
 #partners{background:var(--charcoal);border-top:1px solid var(--charcoal4);}
 .pt-wrap{max-width:760px;margin:0 auto;}
+.st-hero{text-align:center;padding:26px 16px 22px;background:var(--charcoal2);}
+.st-mark{display:block;width:clamp(64px,9vw,84px);height:auto;margin:0 auto 14px;}
+.st-brand{position:relative;display:inline-block;font-size:clamp(26px,4vw,36px);font-weight:700;letter-spacing:.18em;padding-left:.18em;color:var(--cream);line-height:1.15;}
+.st-brand .tm{position:absolute;left:100%;top:.1em;margin-left:-.1em;font-size:.38em;letter-spacing:0;}
+.st-tag{font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-top:6px;}
+.st-sub{font-size:15px;color:var(--cream3);margin-top:12px;}
+.st-pills{display:flex;gap:8px;justify-content:center;margin-top:12px;}
+.st-pills span{font-size:10.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--cream);border:1px solid var(--charcoal4);padding:4px 10px;}
+.st-hand-h{text-align:center;font-size:clamp(18px,2.4vw,22px);color:var(--cream);margin:24px 0 14px;}
+.st-hand-h b{color:var(--gold);letter-spacing:.08em;}
+.st-hand{display:flex;flex-direction:column;gap:2px;}
+.st-step{display:flex;gap:16px;align-items:flex-start;background:var(--charcoal2);padding:18px 20px;}
+.st-letter{flex:0 0 auto;width:48px;height:48px;display:flex;align-items:center;justify-content:center;border:2px solid var(--gold);color:var(--gold);font-size:26px;font-weight:800;}
+.st-step h4{font-size:14px;color:var(--cream);font-weight:600;margin:2px 0 6px;}
+.st-step p{font-size:13px;line-height:1.65;color:#BDB3A3;margin:0;}
+.st-step p b{color:var(--cream);}
+.st-notes{display:grid;grid-template-columns:1fr 1fr;gap:2px;}
+.st-note{background:var(--charcoal2);padding:18px 20px;}
+.st-note-n{font-size:15px;font-weight:600;color:var(--gold);}
+.st-note-s{font-size:12px;color:#A69C8C;margin-top:2px;}
+.st-note p{font-size:13.5px;line-height:1.65;color:var(--cream3);margin:10px 0 0;font-style:italic;}
+@media(max-width:600px){.st-notes{grid-template-columns:1fr;}}
+.st-jump{margin-top:16px;background:none;border:0;border-bottom:1px solid var(--gold-dk);color:var(--gold);font-family:var(--f);font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;padding:0 0 2px;cursor:pointer;}
+.st-jump:hover{color:var(--gold-lt);border-color:var(--gold);}
+.st-wrap{display:flex;flex-direction:column;gap:2px;text-align:left;}
+.st-item{background:var(--charcoal2);}
+.st-item summary{list-style:none;cursor:pointer;padding:16px 20px;font-size:14px;font-weight:600;color:var(--cream);display:flex;justify-content:space-between;align-items:center;}
+.st-item summary::-webkit-details-marker{display:none;}
+.st-item summary::after{content:'+';color:var(--gold);font-size:20px;font-weight:400;line-height:1;}
+.st-item[open] summary::after{content:'\2212';}
+.st-body{padding:0 20px 18px;font-size:13.5px;line-height:1.7;color:#BDB3A3;}
+.st-body p{margin:0 0 10px;}
+.st-body ul{margin:0;padding-left:18px;}
+.st-body li{margin-bottom:6px;}
+.st-body b{color:var(--cream);font-weight:600;}
+.st-quote{border-left:2px solid var(--gold);padding:4px 0 4px 14px;color:var(--cream)!important;font-style:italic;}
+.st-pour{border-top:1px solid var(--charcoal4);padding-top:12px;margin-top:4px;margin-bottom:12px;}
+.st-pour:first-child{border-top:0;padding-top:0;}
+.st-pour-h{display:flex;flex-direction:column;margin-bottom:6px;}
+.st-pour-h b{font-size:14px;color:var(--gold);}
+.st-pour-h span{font-size:12px;color:#A69C8C;}
+.st-dl{margin:0;}
+.st-dl dt{color:var(--cream);font-weight:600;margin-top:10px;}
+.st-dl dt:first-child{margin-top:0;}
+.st-dl dd{margin:2px 0 0;}
+.st-two{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+.st-say,.st-not{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;margin-bottom:6px;}
+.st-say{color:var(--gold);}.st-not{color:#D9826C;}
+@media(max-width:600px){.st-two{grid-template-columns:1fr;}}
+
 .pt-sec{padding:34px 4px;border-top:1px solid var(--charcoal3);}
 .pt-eyb{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:12px;}
 .pt-lead{font-size:15px;line-height:1.8;color:var(--cream3);margin:0;}
@@ -2884,6 +2934,7 @@ var _supabase = supabase.createClient('https://pzbfwzikctpyszthwpvt.supabase.co'
         <a class="btn-primary" href="mailto:info@throttledspirits.com?subject=Line Sheet Request - Throttled" style="text-decoration:none;">Request Our Line Sheet</a>
         <a class="btn-primary" href="https://libdib.com/brands/throttledinbondspiritsllc" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">Order Cases Here</a>
       </div>
+      <button class="st-jump" onclick="stJump()">Bar Staff Training &darr;</button>
     </div>
     <div class="pt-sec"><div class="pt-eyb">Who We Are</div><p class="pt-lead pt-textblock">THROTTLED<span class="tm">&#8482;</span> is a small, premium whiskey brand specializing in single-barrel, cask-strength, non-chill-filtered releases. Every bottle carries our proprietary <span onclick="closeModal('partners-modal');setTimeout(function(){navTo('vintage');},150);" style="color:var(--gold);cursor:pointer;border-bottom:1px solid var(--gold-dk);padding-bottom:1px;" title="Try the VIN-TAGe decoder">VIN-TAGe&#8482; provenance system</span>, a unique code that lets a customer decode the barrel, proof, age, and origin of what they are drinking. Automotive-inspired and intentionally allocated, we craft limited releases for enthusiasts who value authenticity and the story behind every barrel.</p></div>
     <div class="pt-sec"><div class="pt-eyb" style="text-align:center;">Why Partner With Us</div>
@@ -2906,6 +2957,33 @@ var _supabase = supabase.createClient('https://pzbfwzikctpyszthwpvt.supabase.co'
     <div class="pt-sec" style="text-align:center;"><div class="pt-eyb">Every Bottle Tells Its Story</div>
       <p class="pt-lead pt-textblock" style="margin-bottom:22px;">Our VIN-TAGe&#8482; system prints a unique code and data plate on every bottle, tracing it to its exact barrel, proof, age, origin, and mash bill. It gives your customers a tangible way to confirm authenticity and provenance, and it turns the automotive backstory into a reason to come back for the next release.</p>
       <button class="btn-ghost" onclick="navTo('vintage')">Decode a Bottle</button>
+    </div>
+    <div class="pt-sec" id="pt-staff"><div class="pt-eyb" style="text-align:center;">Bar Staff Training</div>
+      <div class="st-wrap" id="st-guide">
+        <div class="st-hero">
+          <img class="st-mark" src="/brand/thr-mark-white-400.png" alt="THROTTLED logo">
+          <div class="st-brand">THROTTLED<span class="tm">&#8482;</span></div>
+          <div class="st-tag">The Spirit of American Muscle&#8482;</div>
+          <div class="st-sub">Premium Single-Barrel Whiskey</div>
+          <div class="st-pills"><span>Limited</span><span>Barrel-Strength</span></div>
+        </div>
+        <div class="st-hand-h">Always <b>H.A.N.D.</b> them The Spirit</div>
+        <div class="st-hand">
+          <div class="st-step"><div class="st-letter">H</div><div><h4>Hand Them The Bottle</h4><p>Put it in their hand and point out the brand story and VIN-TAGe&#8482; on the label. It explains exactly what they&rsquo;re drinking.</p></div></div>
+          <div class="st-step"><div class="st-letter">A</div><div><h4>American Muscle</h4><p>THROTTLED is rooted in American Muscle Car culture. Bottled at Barrel-Strength, every bottle represents the character and heritage of American Muscle.</p></div></div>
+          <div class="st-step"><div class="st-letter">N</div><div><h4>Numbered and Limited</h4><p>Each Single-Barrel release is numbered (VIN-TAGe&#8482;) and limited. Once it&rsquo;s gone, it&rsquo;s gone.</p></div></div>
+          <div class="st-step"><div class="st-letter">D</div><div><h4>Decode the VIN-TAGe&#8482;</h4><p>Invite them to decode the VIN-TAGe&#8482; of the bottle they&rsquo;re drinking. Scan the QR code and decode it on <b>throttledspirits.com</b>.</p></div></div>
+        </div>
+        <div class="st-hand-h" style="margin-top:26px;">Tasting Notes</div>
+        <div class="st-notes">
+          <div class="st-note"><div class="st-note-n">Founders Select</div><div class="st-note-s">Kentucky Straight Bourbon Whiskey</div><p>Balanced oak with warm vanilla and caramel notes, undeniably memorable.</p></div>
+          <div class="st-note"><div class="st-note-n">Collection Series</div><div class="st-note-s">High Rye Bourbon &middot; Rum Cask Finish</div><p>Rye-forward bourbon, with layered warmth and a sweet depth.</p></div>
+        </div>
+      </div>
+      <div style="text-align:center;margin-top:22px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+        <button class="btn-ghost" onclick="stPrint()">Print Staff Guide</button>
+        <a class="btn-ghost" href="mailto:info@throttledspirits.com?subject=Staff Training Request - Throttled" style="text-decoration:none;">Request a Staff Training</a>
+      </div>
     </div>
     <div class="pt-sec"><div class="pt-eyb">How We Work</div>
       <div class="pt-textblock">
@@ -5068,6 +5146,8 @@ function ageGateFail() {
     '/partners':   function(){ setTimeout(openPartners, 400); },
     '/partner':    function(){ setTimeout(openPartners, 400); },
     '/trade':      function(){ setTimeout(openPartners, 400); },
+    '/staff':      function(){ setTimeout(function(){ openPartners(); setTimeout(stJump, 500); }, 400); },
+    '/staff-training': function(){ setTimeout(function(){ openPartners(); setTimeout(stJump, 500); }, 400); },
     '/creators':   function(){ setTimeout(openCreators, 400); },
     '/creator':    function(){ setTimeout(openCreators, 400); },
     '/media':      function(){ setTimeout(openCreators, 400); },
@@ -6416,6 +6496,27 @@ async function adminDeleteFaq(id){
 function openPartners(){
   var mm=document.getElementById('mobile-menu'); if(mm) mm.classList.remove('open');
   openModal('partners-modal');
+}
+function stJump(){ var el=document.getElementById('pt-staff'); if(el) el.scrollIntoView({behavior:'smooth',block:'start'}); trackEvent('staff_guide_open',{via:'jump'}); }
+function stPrint(){
+  var g=document.getElementById('st-guide'); if(!g) return;
+  var clone=g.cloneNode(true); clone.querySelectorAll('details').forEach(function(d){ d.setAttribute('open',''); });
+  var mk=clone.querySelector('.st-mark'); if(mk) mk.setAttribute('src', location.origin + '/brand/thr-mark-dark.png');
+  var css='body{font-family:-apple-system,Helvetica,Arial,sans-serif;color:#1A1917;margin:36px;font-size:13px;line-height:1.5;}'+
+    '.st-hero{text-align:center;border:2px solid #1A1917;padding:18px;}.st-mark{display:block;width:70px;height:auto;margin:0 auto 10px;}.st-brand{position:relative;display:inline-block;font-size:30px;font-weight:800;letter-spacing:.18em;padding-left:.18em;}.st-brand .tm{position:absolute;left:100%;top:.1em;margin-left:-.1em;font-size:.38em;letter-spacing:0;}.st-tag{color:#9A6E18;letter-spacing:.2em;text-transform:uppercase;font-size:12px;margin-top:4px;}'+
+    '.st-sub{font-size:15px;margin-top:8px;}.st-pills{margin-top:8px;}.st-pills span{display:inline-block;border:1px solid #999;padding:2px 8px;margin:0 3px;font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;}'+
+    '.st-hand-h{text-align:center;font-size:20px;margin:22px 0 12px;}.st-hand-h b{color:#9A6E18;}'+
+    '.st-hand{display:flex;flex-direction:column;gap:8px;}.st-notes{display:grid;grid-template-columns:1fr 1fr;gap:12px;}.st-step{display:flex;gap:12px;border:1px solid #ccc;padding:12px;break-inside:avoid;}'+
+    '.st-letter{flex:0 0 auto;width:40px;height:40px;border:2px solid #9A6E18;color:#9A6E18;font-size:24px;font-weight:800;display:flex;align-items:center;justify-content:center;}'+
+    '.st-step h4{margin:0 0 4px;font-size:14px;}.st-step p{margin:0;}.st-note{border:1px solid #ccc;padding:12px;}.st-note-n{font-weight:700;font-size:15px;color:#9A6E18;}.st-note-s{color:#666;font-size:12px;}.st-note p{font-style:italic;margin:8px 0 0;}';
+  var doc='<!DOCTYPE html><html><head><meta charset="utf-8"><title>THROTTLED Bar Staff Guide</title><style>'+css+'</style></head><body>'+
+    clone.innerHTML+'<p style="text-align:center;color:#666;font-size:11px;margin-top:22px;">throttledspirits.com/staff &middot; Please serve responsibly. 21+ only.</p>'+
+    '<script>window.onload=function(){window.print();}<\/script></body></html>';
+  var url=URL.createObjectURL(new Blob([doc],{type:'text/html'}));
+  var w=window.open(url,'_blank','noopener');
+  if(!w) window.location.href=url;
+  setTimeout(function(){ URL.revokeObjectURL(url); }, 60000);
+  trackEvent('staff_guide_print',{});
 }
 function ptVal(id){ var e=document.getElementById(id); return e?e.value.trim():''; }
 async function partnersSubmit(){
