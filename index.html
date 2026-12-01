@@ -351,6 +351,57 @@ a{color:inherit;text-decoration:none;}
 .aig-bag{width:clamp(72px,9vw,96px);height:auto;flex-shrink:0;filter:drop-shadow(0 10px 18px rgba(0,0,0,.45));}
 .aig-copy{flex:1;min-width:0;}
 .aig-head{max-width:1040px;margin:0 auto clamp(14px,2.2vh,20px);padding-bottom:10px;border-bottom:1px solid var(--charcoal3);font-size:clamp(13px,1.5vw,15px);font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);}
+/* Merch product view + cart */
+.mx-overlay{position:fixed;inset:0;z-index:9000;background:rgba(10,10,9,.78);display:none;align-items:center;justify-content:center;padding:16px;}
+.mx-overlay.open{display:flex;}
+.mx-panel{position:relative;width:min(920px,100%);max-height:calc(100vh - 32px);overflow:auto;background:var(--charcoal);border:1px solid var(--charcoal4);border-radius:6px;box-shadow:0 30px 80px rgba(0,0,0,.6);color:var(--cream);}
+.mx-x{position:absolute;top:10px;right:10px;z-index:2;width:38px;height:38px;border-radius:50%;border:1px solid var(--charcoal4);background:var(--charcoal2);color:var(--cream);font-size:22px;line-height:1;cursor:pointer;}
+.mx-x:hover{border-color:var(--gold);color:var(--gold);}
+.mx-loading{padding:80px 20px;text-align:center;color:var(--cream3);letter-spacing:.14em;text-transform:uppercase;font-size:12px;}
+.mx-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);}
+.mx-media{background:var(--charcoal2);}
+.mx-main{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;background:#EDEAE4;}
+.mx-thumbs{display:flex;gap:6px;padding:8px;overflow-x:auto;background:var(--charcoal2);}
+.mx-thumbs button{flex:0 0 56px;height:56px;padding:0;border:1px solid var(--charcoal4);border-radius:3px;overflow:hidden;cursor:pointer;background:#EDEAE4;}
+.mx-thumbs button.on{border-color:var(--gold);}
+.mx-thumbs img{width:100%;height:100%;object-fit:cover;display:block;}
+.mx-info{padding:28px 28px 24px;display:flex;flex-direction:column;gap:14px;}
+.mx-eyebrow{font-size:10.5px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);}
+.mx-title{font-size:clamp(20px,2.4vw,26px);font-weight:700;line-height:1.15;margin:0;padding-right:36px;}
+.mx-price{font-size:18px;font-weight:700;}
+.mx-opt-label{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--cream3);margin-bottom:6px;}
+.mx-opt-vals{display:flex;flex-wrap:wrap;gap:6px;}
+.mx-opt-vals button{min-width:44px;padding:8px 12px;border:1px solid var(--charcoal4);background:transparent;color:var(--cream);font:inherit;font-size:13px;border-radius:3px;cursor:pointer;}
+.mx-opt-vals button.on{border-color:var(--gold);background:rgba(200,149,42,.12);color:var(--gold-lt);}
+.mx-opt-vals button.na{opacity:.35;text-decoration:line-through;}
+.mx-buy{display:flex;gap:10px;align-items:stretch;margin-top:4px;}
+.mx-qty{display:flex;align-items:center;border:1px solid var(--charcoal4);border-radius:3px;}
+.mx-qty button{width:36px;height:100%;background:none;border:0;color:var(--cream);font-size:18px;cursor:pointer;}
+.mx-qty span{min-width:26px;text-align:center;font-weight:700;}
+.mx-add{flex:1;min-height:48px;border:0;border-radius:3px;background:var(--gold);color:var(--charcoal);font:inherit;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;}
+.mx-add:hover{background:var(--gold-lt);}
+.mx-add:disabled{opacity:.5;cursor:not-allowed;}
+.mx-desc{font-size:13.5px;line-height:1.6;color:var(--cream3);white-space:pre-line;}
+.mx-note{font-size:12px;color:var(--cream3);}
+.mc-drawer{position:fixed;top:0;right:0;bottom:0;width:min(400px,100%);background:var(--charcoal);border-left:1px solid var(--charcoal4);display:flex;flex-direction:column;}
+.mc-head{display:flex;justify-content:space-between;align-items:center;padding:18px 18px 14px;border-bottom:1px solid var(--charcoal3);font-size:13px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);}
+.mc-x{position:static;}
+.mc-lines{flex:1;overflow:auto;padding:8px 18px;}
+.mc-line{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--charcoal3);}
+.mc-line img{width:64px;height:64px;object-fit:cover;border-radius:3px;background:#EDEAE4;flex-shrink:0;}
+.mc-line-info{flex:1;min-width:0;font-size:13px;}
+.mc-line-info b{display:block;font-weight:600;color:var(--cream);}
+.mc-line-info small{color:var(--cream3);}
+.mc-line-ctl{display:flex;align-items:center;gap:8px;margin-top:6px;}
+.mc-line-ctl button{width:26px;height:26px;border:1px solid var(--charcoal4);border-radius:3px;background:none;color:var(--cream);cursor:pointer;}
+.mc-line-ctl .rm{width:auto;padding:0 8px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--cream3);}
+.mc-empty{padding:40px 0;text-align:center;color:var(--cream3);font-size:13px;}
+.mc-foot{padding:16px 18px 20px;border-top:1px solid var(--charcoal3);}
+.mc-sub{display:flex;justify-content:space-between;font-weight:700;margin-bottom:6px;}
+.mc-foot p{font-size:11.5px;color:var(--cream3);margin:0 0 12px;}
+.mc-fab{position:fixed;right:20px;bottom:20px;z-index:8000;display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:30px;border:0;background:var(--gold);color:var(--charcoal);font:inherit;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.45);}
+.mc-fab b{background:var(--charcoal);color:var(--gold-lt);border-radius:10px;padding:1px 7px;font-size:11px;}
+@media (max-width:720px){.mx-grid{grid-template-columns:minmax(0,1fr);}.mx-main{aspect-ratio:auto;height:42vh;object-fit:contain;}.mx-info{padding:20px;}.mx-overlay{padding:0;align-items:flex-end;}.mx-panel{max-height:94vh;border-radius:10px 10px 0 0;}}
 /* Merch row: compact horizontal strip */
 .mr-head{max-width:1040px;margin:0 auto 14px;padding-bottom:10px;border-bottom:1px solid var(--charcoal3);display:flex;justify-content:space-between;align-items:baseline;font-size:clamp(13px,1.5vw,15px);font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);}
 .mr-all{font-size:11px;letter-spacing:.16em;color:var(--cream3);text-decoration:none;}
@@ -3097,32 +3148,48 @@ faqLoad();
 <!-- ══ MERCH ROW (compact, no menu item) ══ -->
 <section id="merch-row" class="section" style="min-height:auto;border-top:1px solid var(--charcoal3);">
  <div class="section-inner" style="padding-top:clamp(22px,3.5vh,34px);padding-bottom:clamp(18px,3vh,28px);">
- <div class="mr-head"><span>More from THROTTLED&#8482;</span><a class="mr-all" href="https://cehtfv-np.myshopify.com/collections/all?utm_source=throttledspirits&amp;utm_medium=referral&amp;utm_campaign=merch_row" target="_blank" rel="noopener noreferrer" onclick="trackEvent('merch_click',{item:'shop_all'})">Shop all &rarr;</a></div>
+ <div class="mr-head"><span>More from THROTTLED&#8482;</span><a class="mr-all" href="https://cehtfv-np.myshopify.com/collections/all" onclick="document.getElementById('mr-track').scrollIntoView({behavior:'smooth',block:'center'});return false;">Shop all &rarr;</a></div>
  <div class="mr-layout">
-<a class="mr-feat" href="https://agedingrain.com/?utm_source=throttledspirits&amp;utm_medium=referral&amp;utm_campaign=merch_featured" target="_blank" rel="noopener noreferrer" onclick="trackEvent('aig_click',{location:'merch_featured'})">
+<a class="mr-feat" href="https://cehtfv-np.myshopify.com/products/aged-in-grain-guatemala" onclick="return merchOpen('aged-in-grain-guatemala')">
  <span class="mr-feat-img"><img src="https://cdn.shopify.com/s/files/1/0734/9672/3542/files/guatemala-bag-dark.jpg?width=480" alt="Aged In Grain Coffee" loading="lazy"></span>
- <span class="mr-feat-body"><span class="mr-feat-tag">Featured</span><img class="mr-feat-lockup" src="/brand/agedingrain-lockup.png" alt="Aged In Grain&#8482; Bourbon Barrel Aged Coffee" loading="lazy"><span class="mr-feat-sub">Single-Origin Guatemala &middot; Whole Bean</span><span class="mr-feat-price">$20.00</span><span class="mr-feat-cta">Shop now &rarr;</span></span>
+ <span class="mr-feat-body"><span class="mr-feat-tag">Featured</span><img class="mr-feat-lockup" src="/brand/agedingrain-lockup.png" alt="Aged In Grain&#8482; Bourbon Barrel Aged Coffee" loading="lazy"><span class="mr-feat-sub">Single-Origin Guatemala &middot; Whole Bean</span><span class="mr-feat-price">From $20.00</span><span class="mr-feat-cta">Shop now &rarr;</span></span>
  </a>
  <div class="mr-rest"> <div class="mr-wrap"><button class="mr-arrow mr-prev" aria-label="Scroll left" onclick="document.getElementById('mr-track').scrollBy({left:-480,behavior:'smooth'})">&#8249;</button>
  <div class="mr-track" id="mr-track">
-<a class="mr-card" href="https://cehtfv-np.myshopify.com/products/throttled-tee?utm_source=throttledspirits&amp;utm_medium=referral&amp;utm_campaign=merch_row" target="_blank" rel="noopener noreferrer" onclick="trackEvent('merch_click',{item:'throttled-tee'})"><span class="mr-img"><img src="https://cdn.shopify.com/s/files/1/0734/9672/3542/files/1720054226621087138_2048.jpg?width=320" alt="THROTTLED Tee" loading="lazy"></span><span class="mr-name">THROTTLED Tee</span><span class="mr-price">$40.00</span></a>
-<a class="mr-card" href="https://cehtfv-np.myshopify.com/products/boxy-tee-with-minimal-monogram-logo-oversized-unisex-t-shirt?utm_source=throttledspirits&amp;utm_medium=referral&amp;utm_campaign=merch_row" target="_blank" rel="noopener noreferrer" onclick="trackEvent('merch_click',{item:'boxy-tee-with-minimal-monogram-logo-over'})"><span class="mr-img"><img src="https://cdn.shopify.com/s/files/1/0734/9672/3542/files/7222868922860275694_2048.jpg?width=320" alt="Boxy Tee" loading="lazy"></span><span class="mr-name">Boxy Tee</span><span class="mr-price">$42.00</span></a>
-<a class="mr-card" href="https://cehtfv-np.myshopify.com/products/throttled-logo-crewneck-sweatshirt?utm_source=throttledspirits&amp;utm_medium=referral&amp;utm_campaign=merch_row" target="_blank" rel="noopener noreferrer" onclick="trackEvent('merch_click',{item:'throttled-logo-crewneck-sweatshirt'})"><span class="mr-img"><img src="https://cdn.shopify.com/s/files/1/0734/9672/3542/files/44802130899840110_2048.jpg?width=320" alt="Crewneck Sweatshirt" loading="lazy"></span><span class="mr-name">Crewneck Sweatshirt</span><span class="mr-price">$58.00</span></a>
-<a class="mr-card" href="https://cehtfv-np.myshopify.com/products/letterman-jacket-throttled-logo?utm_source=throttledspirits&amp;utm_medium=referral&amp;utm_campaign=merch_row" target="_blank" rel="noopener noreferrer" onclick="trackEvent('merch_click',{item:'letterman-jacket-throttled-logo'})"><span class="mr-img"><img src="https://cdn.shopify.com/s/files/1/0734/9672/3542/files/9170873176469321018_2048.jpg?width=320" alt="Letterman Jacket" loading="lazy"></span><span class="mr-name">Letterman Jacket</span><span class="mr-price">$110.00</span></a>
-<a class="mr-card" href="https://cehtfv-np.myshopify.com/products/dad-cap-throttled-embroidered-classic-baseball-hat?utm_source=throttledspirits&amp;utm_medium=referral&amp;utm_campaign=merch_row" target="_blank" rel="noopener noreferrer" onclick="trackEvent('merch_click',{item:'dad-cap-throttled-embroidered-classic-ba'})"><span class="mr-img"><img src="https://cdn.shopify.com/s/files/1/0734/9672/3542/files/12164872513643785190_2048.jpg?width=320" alt="Dad Cap" loading="lazy"></span><span class="mr-name">Dad Cap</span><span class="mr-price">$34.00</span></a>
-<a class="mr-card" href="https://cehtfv-np.myshopify.com/products/trucker-hat-white-throttled-logo-foam-mesh-cap?utm_source=throttledspirits&amp;utm_medium=referral&amp;utm_campaign=merch_row" target="_blank" rel="noopener noreferrer" onclick="trackEvent('merch_click',{item:'trucker-hat-white-throttled-logo-foam-me'})"><span class="mr-img"><img src="https://cdn.shopify.com/s/files/1/0734/9672/3542/files/15641240536812025497_2048.jpg?width=320" alt="Trucker Cap · White Logo" loading="lazy"></span><span class="mr-name">Trucker Cap · White Logo</span><span class="mr-price">$35.00</span></a>
-<a class="mr-card" href="https://cehtfv-np.myshopify.com/products/frame-foam-trucker-cap-minimal-monogram-patch-logo-trucker-hat?utm_source=throttledspirits&amp;utm_medium=referral&amp;utm_campaign=merch_row" target="_blank" rel="noopener noreferrer" onclick="trackEvent('merch_click',{item:'frame-foam-trucker-cap-minimal-monogram-'})"><span class="mr-img"><img src="https://cdn.shopify.com/s/files/1/0734/9672/3542/files/20260810170841-1f194de2-2c91-60f2-9abd-bed031a56085.png?width=320" alt="Foam Trucker · Black Logo" loading="lazy"></span><span class="mr-name">Foam Trucker · Black Logo</span><span class="mr-price">$35.00</span></a>
-<a class="mr-card" href="https://cehtfv-np.myshopify.com/products/trucker-cap-black-throttled-logo-mesh-hat?utm_source=throttledspirits&amp;utm_medium=referral&amp;utm_campaign=merch_row" target="_blank" rel="noopener noreferrer" onclick="trackEvent('merch_click',{item:'trucker-cap-black-throttled-logo-mesh-ha'})"><span class="mr-img"><img src="https://cdn.shopify.com/s/files/1/0734/9672/3542/files/17819874656520182586_2048.jpg?width=320" alt="Mesh Trucker · Black Logo" loading="lazy"></span><span class="mr-name">Mesh Trucker · Black Logo</span><span class="mr-price">$34.65</span></a>
-<a class="mr-card" href="https://cehtfv-np.myshopify.com/products/denim-hat-embroidered-throttled-logo?utm_source=throttledspirits&amp;utm_medium=referral&amp;utm_campaign=merch_row" target="_blank" rel="noopener noreferrer" onclick="trackEvent('merch_click',{item:'denim-hat-embroidered-throttled-logo'})"><span class="mr-img"><img src="https://cdn.shopify.com/s/files/1/0734/9672/3542/files/5283176539503037184_2048.jpg?width=320" alt="Denim Hat" loading="lazy"></span><span class="mr-name">Denim Hat</span><span class="mr-price">$40.00</span></a>
-<a class="mr-card" href="https://cehtfv-np.myshopify.com/products/engraved-10-5oz-whiskey-glass-classic-rocks-glass-for-whiskey-bourbon-scotch?utm_source=throttledspirits&amp;utm_medium=referral&amp;utm_campaign=merch_row" target="_blank" rel="noopener noreferrer" onclick="trackEvent('merch_click',{item:'engraved-10-5oz-whiskey-glass-classic-ro'})"><span class="mr-img"><img src="https://cdn.shopify.com/s/files/1/0734/9672/3542/files/14475586026113754184_2048.jpg?width=320" alt="Whiskey Glass" loading="lazy"></span><span class="mr-name">Whiskey Glass</span><span class="mr-price">$24.00</span></a>
-<a class="mr-card" href="https://cehtfv-np.myshopify.com/products/throttle-brothers-ringneck-tumbler-20oz-insulated-travel-cup?utm_source=throttledspirits&amp;utm_medium=referral&amp;utm_campaign=merch_row" target="_blank" rel="noopener noreferrer" onclick="trackEvent('merch_click',{item:'throttle-brothers-ringneck-tumbler-20oz-'})"><span class="mr-img"><img src="https://cdn.shopify.com/s/files/1/0734/9672/3542/files/9025109162195184386_2048.jpg?width=320" alt="20oz Tumbler" loading="lazy"></span><span class="mr-name">20oz Tumbler</span><span class="mr-price">$23.30</span></a>
-<a class="mr-card" href="https://cehtfv-np.myshopify.com/products/embroidered-sherpa-blanket-cozy-plush-throw-with-monogram-logo?utm_source=throttledspirits&amp;utm_medium=referral&amp;utm_campaign=merch_row" target="_blank" rel="noopener noreferrer" onclick="trackEvent('merch_click',{item:'embroidered-sherpa-blanket-cozy-plush-th'})"><span class="mr-img"><img src="https://cdn.shopify.com/s/files/1/0734/9672/3542/files/18412008792338506340_2048.jpg?width=320" alt="Sherpa Blanket" loading="lazy"></span><span class="mr-name">Sherpa Blanket</span><span class="mr-price">$65.00</span></a>
-<a class="mr-card" href="https://cehtfv-np.myshopify.com/products/market-full-length-bib-apron-durable-chef-apron-with-front-pocket-logo-ideal-for-cooking-bbqs-farmers-market-vendors?utm_source=throttledspirits&amp;utm_medium=referral&amp;utm_campaign=merch_row" target="_blank" rel="noopener noreferrer" onclick="trackEvent('merch_click',{item:'market-full-length-bib-apron-durable-che'})"><span class="mr-img"><img src="https://cdn.shopify.com/s/files/1/0734/9672/3542/files/7405345829335571805_2048.jpg?width=320" alt="Bib Apron" loading="lazy"></span><span class="mr-name">Bib Apron</span><span class="mr-price">$38.00</span></a>
+<a class="mr-card" href="https://cehtfv-np.myshopify.com/products/throttled-tee?utm_source=throttledspirits&amp;utm_medium=referral&amp;utm_campaign=merch_row" onclick="return merchOpen('throttled-tee')"><span class="mr-img"><img src="https://cdn.shopify.com/s/files/1/0734/9672/3542/files/1720054226621087138_2048.jpg?width=320" alt="THROTTLED Tee" loading="lazy"></span><span class="mr-name">THROTTLED Tee</span><span class="mr-price">$40.00</span></a>
+<a class="mr-card" href="https://cehtfv-np.myshopify.com/products/boxy-tee-with-minimal-monogram-logo-oversized-unisex-t-shirt?utm_source=throttledspirits&amp;utm_medium=referral&amp;utm_campaign=merch_row" onclick="return merchOpen('boxy-tee-with-minimal-monogram-logo-oversized-unisex-t-shirt')"><span class="mr-img"><img src="https://cdn.shopify.com/s/files/1/0734/9672/3542/files/7222868922860275694_2048.jpg?width=320" alt="Boxy Tee" loading="lazy"></span><span class="mr-name">Boxy Tee</span><span class="mr-price">$42.00</span></a>
+<a class="mr-card" href="https://cehtfv-np.myshopify.com/products/throttled-logo-crewneck-sweatshirt?utm_source=throttledspirits&amp;utm_medium=referral&amp;utm_campaign=merch_row" onclick="return merchOpen('throttled-logo-crewneck-sweatshirt')"><span class="mr-img"><img src="https://cdn.shopify.com/s/files/1/0734/9672/3542/files/44802130899840110_2048.jpg?width=320" alt="Crewneck Sweatshirt" loading="lazy"></span><span class="mr-name">Crewneck Sweatshirt</span><span class="mr-price">$58.00</span></a>
+<a class="mr-card" href="https://cehtfv-np.myshopify.com/products/letterman-jacket-throttled-logo?utm_source=throttledspirits&amp;utm_medium=referral&amp;utm_campaign=merch_row" onclick="return merchOpen('letterman-jacket-throttled-logo')"><span class="mr-img"><img src="https://cdn.shopify.com/s/files/1/0734/9672/3542/files/9170873176469321018_2048.jpg?width=320" alt="Letterman Jacket" loading="lazy"></span><span class="mr-name">Letterman Jacket</span><span class="mr-price">$110.00</span></a>
+<a class="mr-card" href="https://cehtfv-np.myshopify.com/products/dad-cap-throttled-embroidered-classic-baseball-hat?utm_source=throttledspirits&amp;utm_medium=referral&amp;utm_campaign=merch_row" onclick="return merchOpen('dad-cap-throttled-embroidered-classic-baseball-hat')"><span class="mr-img"><img src="https://cdn.shopify.com/s/files/1/0734/9672/3542/files/12164872513643785190_2048.jpg?width=320" alt="Dad Cap" loading="lazy"></span><span class="mr-name">Dad Cap</span><span class="mr-price">$34.00</span></a>
+<a class="mr-card" href="https://cehtfv-np.myshopify.com/products/trucker-hat-white-throttled-logo-foam-mesh-cap?utm_source=throttledspirits&amp;utm_medium=referral&amp;utm_campaign=merch_row" onclick="return merchOpen('trucker-hat-white-throttled-logo-foam-mesh-cap')"><span class="mr-img"><img src="https://cdn.shopify.com/s/files/1/0734/9672/3542/files/15641240536812025497_2048.jpg?width=320" alt="Trucker Cap · White Logo" loading="lazy"></span><span class="mr-name">Trucker Cap · White Logo</span><span class="mr-price">$35.00</span></a>
+<a class="mr-card" href="https://cehtfv-np.myshopify.com/products/frame-foam-trucker-cap-minimal-monogram-patch-logo-trucker-hat?utm_source=throttledspirits&amp;utm_medium=referral&amp;utm_campaign=merch_row" onclick="return merchOpen('frame-foam-trucker-cap-minimal-monogram-patch-logo-trucker-hat')"><span class="mr-img"><img src="https://cdn.shopify.com/s/files/1/0734/9672/3542/files/20260810170841-1f194de2-2c91-60f2-9abd-bed031a56085.png?width=320" alt="Foam Trucker · Black Logo" loading="lazy"></span><span class="mr-name">Foam Trucker · Black Logo</span><span class="mr-price">$35.00</span></a>
+<a class="mr-card" href="https://cehtfv-np.myshopify.com/products/trucker-cap-black-throttled-logo-mesh-hat?utm_source=throttledspirits&amp;utm_medium=referral&amp;utm_campaign=merch_row" onclick="return merchOpen('trucker-cap-black-throttled-logo-mesh-hat')"><span class="mr-img"><img src="https://cdn.shopify.com/s/files/1/0734/9672/3542/files/17819874656520182586_2048.jpg?width=320" alt="Mesh Trucker · Black Logo" loading="lazy"></span><span class="mr-name">Mesh Trucker · Black Logo</span><span class="mr-price">$34.65</span></a>
+<a class="mr-card" href="https://cehtfv-np.myshopify.com/products/denim-hat-embroidered-throttled-logo?utm_source=throttledspirits&amp;utm_medium=referral&amp;utm_campaign=merch_row" onclick="return merchOpen('denim-hat-embroidered-throttled-logo')"><span class="mr-img"><img src="https://cdn.shopify.com/s/files/1/0734/9672/3542/files/5283176539503037184_2048.jpg?width=320" alt="Denim Hat" loading="lazy"></span><span class="mr-name">Denim Hat</span><span class="mr-price">$40.00</span></a>
+<a class="mr-card" href="https://cehtfv-np.myshopify.com/products/engraved-10-5oz-whiskey-glass-classic-rocks-glass-for-whiskey-bourbon-scotch?utm_source=throttledspirits&amp;utm_medium=referral&amp;utm_campaign=merch_row" onclick="return merchOpen('engraved-10-5oz-whiskey-glass-classic-rocks-glass-for-whiskey-bourbon-scotch')"><span class="mr-img"><img src="https://cdn.shopify.com/s/files/1/0734/9672/3542/files/14475586026113754184_2048.jpg?width=320" alt="Whiskey Glass" loading="lazy"></span><span class="mr-name">Whiskey Glass</span><span class="mr-price">$24.00</span></a>
+<a class="mr-card" href="https://cehtfv-np.myshopify.com/products/throttle-brothers-ringneck-tumbler-20oz-insulated-travel-cup?utm_source=throttledspirits&amp;utm_medium=referral&amp;utm_campaign=merch_row" onclick="return merchOpen('throttle-brothers-ringneck-tumbler-20oz-insulated-travel-cup')"><span class="mr-img"><img src="https://cdn.shopify.com/s/files/1/0734/9672/3542/files/9025109162195184386_2048.jpg?width=320" alt="20oz Tumbler" loading="lazy"></span><span class="mr-name">20oz Tumbler</span><span class="mr-price">$23.30</span></a>
+<a class="mr-card" href="https://cehtfv-np.myshopify.com/products/embroidered-sherpa-blanket-cozy-plush-throw-with-monogram-logo?utm_source=throttledspirits&amp;utm_medium=referral&amp;utm_campaign=merch_row" onclick="return merchOpen('embroidered-sherpa-blanket-cozy-plush-throw-with-monogram-logo')"><span class="mr-img"><img src="https://cdn.shopify.com/s/files/1/0734/9672/3542/files/18412008792338506340_2048.jpg?width=320" alt="Sherpa Blanket" loading="lazy"></span><span class="mr-name">Sherpa Blanket</span><span class="mr-price">$65.00</span></a>
+<a class="mr-card" href="https://cehtfv-np.myshopify.com/products/market-full-length-bib-apron-durable-chef-apron-with-front-pocket-logo-ideal-for-cooking-bbqs-farmers-market-vendors?utm_source=throttledspirits&amp;utm_medium=referral&amp;utm_campaign=merch_row" onclick="return merchOpen('market-full-length-bib-apron-durable-chef-apron-with-front-pocket-logo-ideal-for-cooking-bbqs-farmers-market-vendors')"><span class="mr-img"><img src="https://cdn.shopify.com/s/files/1/0734/9672/3542/files/7405345829335571805_2048.jpg?width=320" alt="Bib Apron" loading="lazy"></span><span class="mr-name">Bib Apron</span><span class="mr-price">$38.00</span></a>
  </div>
  <button class="mr-arrow mr-next" aria-label="Scroll right" onclick="document.getElementById('mr-track').scrollBy({left:480,behavior:'smooth'})">&#8250;</button></div>
  </div></div>
  </div>
 </section>
+
+<!-- ══ MERCH: in-site product view + cart (Shopify Storefront API) ══ -->
+<div id="mx-overlay" class="mx-overlay" onclick="if(event.target===this)merchClose()" aria-hidden="true">
+ <div class="mx-panel" role="dialog" aria-modal="true" aria-labelledby="mx-title">
+  <button class="mx-x" onclick="merchClose()" aria-label="Close">&times;</button>
+  <div class="mx-body" id="mx-body"><div class="mx-loading">Loading&hellip;</div></div>
+ </div>
+</div>
+<div id="mc-overlay" class="mx-overlay" onclick="if(event.target===this)merchCartClose()" aria-hidden="true">
+ <aside class="mc-drawer" role="dialog" aria-modal="true" aria-label="Your merch cart">
+  <div class="mc-head"><span>Your Merch Cart</span><button class="mx-x mc-x" onclick="merchCartClose()" aria-label="Close">&times;</button></div>
+  <div class="mc-lines" id="mc-lines"></div>
+  <div class="mc-foot" id="mc-foot"></div>
+ </aside>
+</div>
+<button id="mc-fab" class="mc-fab" onclick="merchCartOpen()" aria-label="Open merch cart" style="display:none;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><span>Merch</span><b id="mc-count">0</b></button>
 
 <footer id="footer">
  <div class="footer-inner">
@@ -3423,6 +3490,164 @@ window.addEventListener('scroll', () => {
       document.querySelectorAll('.js-events-link').forEach(function(el){ el.style.display = ''; });
     })
     .catch(function(){});
+})();
+
+// ── MERCH: in-site product view + cart via Shopify Storefront API (public, read/cart-only token) ──
+var MERCH = { domain: 'cehtfv-np.myshopify.com', token: 'c2f813ef6e6542879f7b93e8d5ae7d4e', api: '2024-07' };
+var _mx = { p: null, sel: {}, qty: 1, img: 0 }, _mcCart = null;
+function merchGql(query, variables) {
+  return fetch('https://' + MERCH.domain + '/api/' + MERCH.api + '/graphql.json', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'X-Shopify-Storefront-Access-Token': MERCH.token },
+    body: JSON.stringify({ query: query, variables: variables || {} })
+  }).then(function (r) { return r.json(); });
+}
+function merchMoney(m) { var a = parseFloat(m && m.amount || 0); return '$' + a.toFixed(2); }
+function merchLock(on) { document.body.style.overflow = on ? 'hidden' : ''; }
+var MX_PRODUCT_Q = 'query($h:String!){product(handle:$h){id title handle description descriptionHtml productType vendor ' +
+  'images(first:12){nodes{url altText}} options{name values} ' +
+  'variants(first:100){nodes{id title availableForSale price{amount} image{url} selectedOptions{name value}}}}}';
+function merchOpen(handle) {
+  var ov = document.getElementById('mx-overlay'), body = document.getElementById('mx-body');
+  body.innerHTML = '<div class="mx-loading">Loading&hellip;</div>';
+  ov.classList.add('open'); ov.setAttribute('aria-hidden', 'false'); merchLock(true);
+  trackEvent('merch_view', { item: String(handle).slice(0, 40) });
+  merchGql(MX_PRODUCT_Q, { h: handle }).then(function (d) {
+    var p = d && d.data && d.data.product;
+    if (!p) { body.innerHTML = '<div class="mx-loading">This item isn’t available right now.</div>'; return; }
+    _mx = { p: p, sel: {}, qty: 1, img: 0 };
+    var first = p.variants.nodes.filter(function (v) { return v.availableForSale; })[0] || p.variants.nodes[0];
+    (first.selectedOptions || []).forEach(function (o) { _mx.sel[o.name] = o.value; });
+    merchRender();
+  }).catch(function () { body.innerHTML = '<div class="mx-loading">Couldn’t load this item. Please try again.</div>'; });
+  return false;
+}
+function merchDescText(p) {
+  // Shopify description HTML -> plain text with line breaks; rendered escaped, never as HTML.
+  var raw = p.descriptionHtml || '';
+  if (!raw) return (p.description || '').slice(0, 900);
+  try {
+    var doc = new DOMParser().parseFromString('<div>' + raw.replace(/<\s*(br|\/p|\/li|\/h\d)\s*\/?>/gi, '\n$&') + '</div>', 'text/html');
+    doc.querySelectorAll('li').forEach(function (li) { li.textContent = '\n• ' + li.textContent.replace(/\s+/g, ' ').trim(); });
+    var t = (doc.body.textContent || '').replace(/[ \t]+\n/g, '\n').replace(/\n\s*\n(?=•)/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
+    t = t.split(/\n\s*EU representative/i)[0].trim();
+    return t.slice(0, 900);
+  } catch (e) { return (p.description || '').slice(0, 900); }
+}
+function merchClose() { var ov = document.getElementById('mx-overlay'); ov.classList.remove('open'); ov.setAttribute('aria-hidden', 'true'); merchLock(false); }
+function merchVariant() {
+  var p = _mx.p; if (!p) return null;
+  return p.variants.nodes.filter(function (v) {
+    return (v.selectedOptions || []).every(function (o) { return _mx.sel[o.name] === o.value; });
+  })[0] || null;
+}
+function merchValueOk(name, value) {
+  var trial = {}; for (var k in _mx.sel) trial[k] = _mx.sel[k]; trial[name] = value;
+  return _mx.p.variants.nodes.some(function (v) {
+    return v.availableForSale && (v.selectedOptions || []).every(function (o) { return trial[o.name] === o.value; });
+  });
+}
+function merchRender() {
+  var p = _mx.p, v = merchVariant();
+  var imgs = p.images.nodes.slice();
+  if (v && v.image) { var vi = -1; imgs.forEach(function (im, i) { if (im.url === v.image.url) vi = i; }); if (vi >= 0) _mx.img = vi; }
+  var main = imgs[_mx.img] || imgs[0];
+  var opts = (p.options || []).filter(function (o) { return !(o.values.length === 1 && /^default title$/i.test(o.values[0])); });
+  var isCoffee = /coffee/i.test(p.productType || '') || p.handle === 'aged-in-grain-guatemala';
+  var h = '<div class="mx-grid"><div class="mx-media">' +
+    (main ? '<img class="mx-main" src="' + safeUrl(main.url + (main.url.indexOf('?') > -1 ? '&' : '?') + 'width=900') + '" alt="' + fbEscape(main.altText || p.title) + '">' : '') +
+    (imgs.length > 1 ? '<div class="mx-thumbs">' + imgs.slice(0, 10).map(function (im, i) {
+      return '<button class="' + (i === _mx.img ? 'on' : '') + '" onclick="_mx.img=' + i + ';merchRender()" aria-label="Image ' + (i + 1) + '"><img src="' + safeUrl(im.url + (im.url.indexOf('?') > -1 ? '&' : '?') + 'width=140') + '" alt=""></button>';
+    }).join('') + '</div>' : '') +
+    '</div><div class="mx-info">' +
+    '<div class="mx-eyebrow">' + (isCoffee ? 'Aged In Grain&#8482; &middot; by THROTTLED&#8482;' : 'THROTTLED&#8482; Merch') + '</div>' +
+    '<h3 class="mx-title" id="mx-title">' + fbEscape(p.title) + '</h3>' +
+    '<div class="mx-price">' + (v ? merchMoney(v.price) : '') + '</div>' +
+    opts.map(function (o, oi) {
+      return '<div><div class="mx-opt-label">' + fbEscape(o.name) + (_mx.sel[o.name] ? ': <span style="color:var(--cream)">' + fbEscape(_mx.sel[o.name]) + '</span>' : '') + '</div><div class="mx-opt-vals">' +
+        o.values.map(function (val, vi) {
+          var on = _mx.sel[o.name] === val, ok = merchValueOk(o.name, val);
+          return '<button class="' + (on ? 'on ' : '') + (ok ? '' : 'na') + '" onclick="merchPick(' + oi + ',' + vi + ')">' + fbEscape(val) + '</button>';
+        }).join('') + '</div></div>';
+    }).join('') +
+    '<div class="mx-buy"><div class="mx-qty"><button onclick="merchQty(-1)" aria-label="Less">&minus;</button><span>' + _mx.qty + '</span><button onclick="merchQty(1)" aria-label="More">+</button></div>' +
+    '<button class="mx-add" id="mx-add" onclick="merchAdd()" ' + (v && v.availableForSale ? '' : 'disabled') + '>' + (v && v.availableForSale ? 'Add to cart' : 'Unavailable') + '</button></div>' +
+    '<div class="mx-note">' + (isCoffee ? 'Secure checkout by Shopify. Ships separately from whiskey.' : 'Secure checkout by Shopify. Made to order and ships separately from whiskey.') + '</div>' +
+    (merchDescText(p) ? '<div class="mx-desc">' + fbEscape(merchDescText(p)) + '</div>' : '') +
+    '</div></div>';
+  document.getElementById('mx-body').innerHTML = h;
+}
+function merchPick(oi, vi) {
+  var opts = (_mx.p.options || []).filter(function (o) { return !(o.values.length === 1 && /^default title$/i.test(o.values[0])); });
+  var o = opts[oi]; if (!o) return; _mx.sel[o.name] = o.values[vi];
+  if (!merchVariant() || !merchVariant().availableForSale) {
+    var fit = _mx.p.variants.nodes.filter(function (v) { return v.availableForSale && v.selectedOptions.some(function (so) { return so.name === o.name && so.value === o.values[vi]; }); })[0];
+    if (fit) fit.selectedOptions.forEach(function (so) { _mx.sel[so.name] = so.value; });
+  }
+  merchRender();
+}
+function merchQty(d) { _mx.qty = Math.max(1, Math.min(20, _mx.qty + d)); merchRender(); }
+var MC_FIELDS = 'id checkoutUrl totalQuantity cost{subtotalAmount{amount}} lines(first:50){nodes{id quantity merchandise{... on ProductVariant{id title image{url} price{amount} product{title}}}}}';
+function merchCartStore(id) { try { if (id) localStorage.setItem('thr_merch_cart', id); else localStorage.removeItem('thr_merch_cart'); } catch (e) {} }
+function merchCartId() { try { return localStorage.getItem('thr_merch_cart'); } catch (e) { return null; } }
+function merchSetCart(c) {
+  _mcCart = c || null;
+  var n = c ? c.totalQuantity : 0;
+  var fab = document.getElementById('mc-fab');
+  document.getElementById('mc-count').textContent = n;
+  fab.style.display = n > 0 ? 'flex' : 'none';
+  merchCartRender();
+}
+function merchAdd() {
+  var v = merchVariant(); if (!v) return;
+  var btn = document.getElementById('mx-add'); btn.disabled = true; btn.textContent = 'Adding…';
+  var lines = [{ merchandiseId: v.id, quantity: _mx.qty }];
+  var id = _mcCart && _mcCart.id;
+  var q = id ? merchGql('mutation($id:ID!,$l:[CartLineInput!]!){cartLinesAdd(cartId:$id,lines:$l){cart{' + MC_FIELDS + '} userErrors{message}}}', { id: id, l: lines })
+             : merchGql('mutation($l:[CartLineInput!]!){cartCreate(input:{lines:$l}){cart{' + MC_FIELDS + '} userErrors{message}}}', { l: lines });
+  q.then(function (d) {
+    var r = d && d.data && (d.data.cartLinesAdd || d.data.cartCreate);
+    if (!r || !r.cart) throw new Error('cart');
+    merchCartStore(r.cart.id); merchSetCart(r.cart);
+    trackEvent('merch_add_to_cart', { item: _mx.p.handle.slice(0, 40), qty: _mx.qty, value: parseFloat(v.price.amount) * _mx.qty });
+    merchClose(); merchCartOpen();
+  }).catch(function () { btn.disabled = false; btn.textContent = 'Try again'; });
+}
+function merchCartRender() {
+  var L = document.getElementById('mc-lines'), F = document.getElementById('mc-foot');
+  var c = _mcCart;
+  if (!c || !c.lines.nodes.length) { L.innerHTML = '<div class="mc-empty">Your merch cart is empty.</div>'; F.innerHTML = ''; return; }
+  L.innerHTML = c.lines.nodes.map(function (ln) {
+    var m = ln.merchandise || {}, img = m.image && m.image.url;
+    return '<div class="mc-line">' + (img ? '<img src="' + safeUrl(img + (img.indexOf('?') > -1 ? '&' : '?') + 'width=140') + '" alt="">' : '') +
+      '<div class="mc-line-info"><b>' + fbEscape(m.product && m.product.title || '') + '</b>' +
+      (m.title && !/^default title$/i.test(m.title) ? '<small>' + fbEscape(m.title) + '</small><br>' : '') +
+      '<small>' + merchMoney(m.price) + '</small>' +
+      '<div class="mc-line-ctl"><button onclick="merchLineQty(\'' + fbEscape(ln.id) + '\',' + (ln.quantity - 1) + ')" aria-label="Less">&minus;</button><span>' + ln.quantity + '</span><button onclick="merchLineQty(\'' + fbEscape(ln.id) + '\',' + (ln.quantity + 1) + ')" aria-label="More">+</button><button class="rm" onclick="merchLineQty(\'' + fbEscape(ln.id) + '\',0)">Remove</button></div></div></div>';
+  }).join('');
+  F.innerHTML = '<div class="mc-sub"><span>Subtotal</span><span>' + merchMoney(c.cost.subtotalAmount) + '</span></div>' +
+    '<p>Shipping and tax are calculated at checkout.</p>' +
+    '<button class="mx-add" style="width:100%" onclick="merchCheckout()">Checkout</button>';
+}
+function merchLineQty(lineId, q) {
+  if (!_mcCart) return;
+  merchGql('mutation($id:ID!,$l:[CartLineUpdateInput!]!){cartLinesUpdate(cartId:$id,lines:$l){cart{' + MC_FIELDS + '}}}', { id: _mcCart.id, l: [{ id: lineId, quantity: Math.max(0, q) }] })
+    .then(function (d) { var c = d && d.data && d.data.cartLinesUpdate && d.data.cartLinesUpdate.cart; if (c) merchSetCart(c); });
+}
+function merchCheckout() {
+  if (!_mcCart || !/^https:\/\//.test(_mcCart.checkoutUrl)) return;
+  trackEvent('merch_checkout', { items: _mcCart.totalQuantity, value: parseFloat(_mcCart.cost.subtotalAmount.amount) });
+  window.location.href = _mcCart.checkoutUrl;
+}
+function merchCartOpen() { var o = document.getElementById('mc-overlay'); merchCartRender(); o.classList.add('open'); o.setAttribute('aria-hidden', 'false'); merchLock(true); }
+function merchCartClose() { var o = document.getElementById('mc-overlay'); o.classList.remove('open'); o.setAttribute('aria-hidden', 'true'); merchLock(false); }
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { merchClose(); merchCartClose(); } });
+(function () {
+  var id = merchCartId(); if (!id) return;
+  merchGql('query($id:ID!){cart(id:$id){' + MC_FIELDS + '}}', { id: id }).then(function (d) {
+    var c = d && d.data && d.data.cart;
+    if (c && c.totalQuantity > 0) merchSetCart(c); else merchCartStore(null);
+  }).catch(function () {});
 })();
 
 function navTo(id) {
