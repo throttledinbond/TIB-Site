@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>American Cherry Smoke Show&trade; &ndash; Meet Cherry | THROTTLED&trade;</title>
+<meta name="description" content="Meet Cherry, the face of the American Cherry Smoke Show&trade;: THROTTLED&trade;'s signature smoked cocktail, our take on the Old Fashioned.">
+<meta name="theme-color" content="#000000">
+<link rel="canonical" href="https://www.americancherrysmokeshow.com/" target="_top">
+
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.americancherrysmokeshow.com/">
+<meta property="og:site_name" content="American Cherry Smoke Show&trade;">
+<meta property="og:title" content="American Cherry Smoke Show™ — Meet Cherry">
+<meta property="og:description" content="THROTTLED™'s signature smoked cocktail. Our take on the Old Fashioned.">
+<meta property="og:image" content="https://www.throttledspirits.com/cherry/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.throttledspirits.com/cherry/img/og.jpg">
+
+<link rel="icon" type="image/png" sizes="32x32" href="brand/fav-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="brand/fav-192.png">
+<link rel="apple-touch-icon" href="brand/fav-180.png">
+<link rel="preload" as="image" href="img/cherry-2000.webp" imagesrcset="img/cherry-1200.webp 1200w, img/cherry-2000.webp 2000w, img/cherry-3000.webp 3000w" imagesizes="(min-width: 1400px) 1400px, 100vw">
+
+<style>
+@font-face{font-family:'BasierSquare';src:url('fonts/BasierSquare-Regular.otf') format('opentype');font-weight:400;font-display:swap}
+@font-face{font-family:'BasierSquare';src:url('fonts/BasierSquare-Medium.otf') format('opentype');font-weight:500;font-display:swap}
+@font-face{font-family:'BasierSquare';src:url('fonts/BasierSquare-SemiBold.otf') format('opentype');font-weight:600;font-display:swap}
+
+:root{
+  --black:#000; --cream:#F2EDE3; --cream3:#D6CCBA; --muted:#8A8278;
+  --cherry:#E41E39; --cherry-dk:#A3132A; --gold:#C8952A;
+  --f:'BasierSquare',system-ui,-apple-system,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--black)}
+body{font-family:var(--f);color:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%;height:auto}
+
+/* header */
+.top{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;align-items:center;justify-content:space-between;
+  padding:18px clamp(18px,4vw,44px);background:linear-gradient(#000 0%,rgba(0,0,0,.85) 60%,transparent);}
+.top .mark{display:flex;align-items:center;gap:12px;opacity:.92;transition:opacity .2s}
+.top .mark:hover{opacity:1}
+.top .mark img{height:18px;width:auto}
+.top nav{display:flex;gap:clamp(16px,3vw,34px);font-size:11px;letter-spacing:.28em;text-transform:uppercase;font-weight:600}
+.top nav a{color:var(--cream3);transition:color .2s}
+.top nav a:hover{color:var(--cherry)}
+
+/* hero: the whole image, never cropped */
+.hero{min-height:100vh;min-height:100svh;display:flex;align-items:center;justify-content:center;padding:72px clamp(8px,2vw,24px) 40px}
+.hero picture{width:100%;max-width:1400px}
+.hero img{width:100%;height:auto;max-height:calc(100svh - 112px);object-fit:contain;margin:0 auto;
+  opacity:0;transform:translateY(10px);animation:in 1.2s .1s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes in{to{opacity:1;transform:none}}
+@media (max-width:700px){.hero{min-height:auto;padding:84px 8px 56px}.hero img{max-height:none}.cue{margin-top:0}.top nav a:first-child{display:none}.top .mark img{height:15px}}
+@media (prefers-reduced-motion:reduce){.hero img{animation:none;opacity:1;transform:none}}
+
+.cue{display:flex;justify-content:center;margin-top:-28px;padding-bottom:28px}
+.cue a{font-size:10px;letter-spacing:.34em;text-transform:uppercase;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:10px}
+.cue a:after{content:"";width:1px;height:34px;background:linear-gradient(var(--cherry),transparent)}
+
+/* story */
+.story{max-width:760px;margin:0 auto;padding:clamp(70px,12vw,140px) 24px clamp(60px,10vw,120px);text-align:center}
+.eyebrow{font-size:11px;letter-spacing:.34em;text-transform:uppercase;font-weight:600;color:var(--cherry)}
+h1{font-size:clamp(34px,6vw,64px);line-height:1.02;font-weight:600;text-transform:uppercase;letter-spacing:.01em;margin:16px 0 26px}
+h1 em{font-style:normal;color:var(--cherry)}
+.story p{font-size:clamp(16px,2vw,19px);color:var(--cream3);margin:0 auto 18px;max-width:58ch}
+.rule{width:120px;height:3px;margin:44px auto;background:linear-gradient(90deg,transparent,var(--cherry),transparent);border-radius:2px;transform:skewX(-20deg)}
+
+.pour{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#1c1c1c;border:1px solid #1c1c1c;margin-top:8px;text-align:center}
+.pour div{background:#000;padding:26px 16px}
+.pour b{display:block;font-size:10px;letter-spacing:.32em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:8px}
+.pour span{font-size:15px;color:var(--cream)}
+@media (max-width:620px){.pour{grid-template-columns:1fr}}
+
+.cta{display:inline-block;margin-top:46px;padding:15px 30px;border:1px solid var(--cherry);color:var(--cream);
+  font-size:12px;letter-spacing:.28em;text-transform:uppercase;font-weight:600;transition:background .2s,color .2s}
+.cta:hover{background:var(--cherry);color:#fff}
+
+/* footer */
+footer{border-top:1px solid #161616;padding:40px 24px 46px;text-align:center;color:var(--muted);font-size:12px;letter-spacing:.04em}
+footer .wm{height:14px;width:auto;margin:0 auto 18px;opacity:.7}
+footer p{margin-top:6px}
+footer a{color:var(--cream3)}
+footer a:hover{color:var(--cherry)}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a class="mark" href="https://www.throttledspirits.com/" target="_top" aria-label="THROTTLED">
+    <img src="brand/throttled-wordmark-white.png" alt="THROTTLED">
+  </a>
+  <nav>
+    <a href="#cherry">Meet Cherry</a>
+    <a href="https://www.throttledspirits.com/" target="_top">Whiskey</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" aria-label="American Cherry Smoke Show">
+    <picture>
+      <source type="image/webp" srcset="img/cherry-1200.webp 1200w, img/cherry-2000.webp 2000w, img/cherry-3000.webp 3000w" sizes="(min-width: 1400px) 1400px, 100vw">
+      <img src="img/cherry-2000.jpg" srcset="img/cherry-1200.jpg 1200w, img/cherry-2000.jpg 2000w, img/cherry-3000.jpg 3000w" sizes="(min-width: 1400px) 1400px, 100vw"
+           width="2000" height="1403" fetchpriority="high"
+           alt="Cherry, a blonde pin-up cowgirl in a red gingham shirt and boots, leaning on a whiskey barrel topped with cherries and holding an Old Fashioned. Text reads: American Cherry Smoke Show, THROTTLED.">
+    </picture>
+  </section>
+  <div class="cue"><a href="#cherry">Meet Cherry</a></div>
+
+  <section class="story" id="cherry">
+    <div class="eyebrow">The Face of the Smoke Show</div>
+    <h1>Meet <em>Cherry</em></h1>
+    <p>Born in the THROTTLED&trade; universe, Cherry is American muscle with a wink. Boots on, barrel at her hip, glass raised, and never in a hurry.</p>
+    <p>She is the spirit behind the <strong>American Cherry Smoke Show&trade;</strong>, THROTTLED&trade;'s signature smoked cocktail and our take on the Old Fashioned.</p>
+
+    <div class="rule" aria-hidden="true"></div>
+
+    <div class="pour">
+      <div><b>Style</b><span>Smoked Old Fashioned</span></div>
+      <div><b>Finish</b><span>Dark cherry</span></div>
+      <div><b>House</b><span>THROTTLED&trade;</span></div>
+    </div>
+
+    <a class="cta" href="https://www.throttledspirits.com/" target="_top">Explore THROTTLED&trade;</a>
+  </section>
+</main>
+
+<footer>
+  <img class="wm" src="brand/throttled-wordmark-white.png" alt="THROTTLED">
+  <p>&copy; <span id="y">2026</span> THROTTLED&trade;. A <a href="https://www.sanctionedbrands.com/" target="_top">Sanctioned Brands</a> house. All rights reserved.</p>
+  <p>Must be 21+ to enjoy. Please drink responsibly.</p>
+</footer>
+
+<script>document.getElementById('y').textContent=new Date().getFullYear()</script>
+</body>
+</html>
