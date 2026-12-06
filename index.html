@@ -1385,6 +1385,18 @@ sup.tm, .tm {
 .admin-stat-val{font-size:28px;font-weight:700;color:var(--gold);display:block;margin-bottom:4px;}
 .admin-stat-lbl{font-size:9px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--charcoal4);}
 .admin-content-form{display:grid;grid-template-columns:1fr 1fr 1fr;gap:2px;margin-top:12px;}
+.rl-add{background:var(--charcoal2);padding:14px 16px;margin-bottom:2px;}
+.rl-add-row{display:grid;grid-template-columns:2fr 1.4fr 1fr auto;gap:8px;align-items:start;}
+.rl-grid{grid-template-columns:1fr 1fr;}
+.rl-two{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.rl-four{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;}
+.rl-pill{font-size:9px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:3px 8px;border:1px solid var(--charcoal4);color:var(--cream3);}
+.rl-pill.rl-live{border-color:var(--gold);color:var(--gold);}
+.rl-pill.rl-sold_out{border-color:#8B3A2A;color:#D9826C;}
+.rl-ghost{background:transparent!important;color:var(--gold)!important;border:1px solid var(--gold-dk)!important;}
+.rl-del{background:transparent!important;color:#D9826C!important;border:1px solid #5a2a20!important;}
+@media(max-width:760px){.rl-add-row,.rl-grid{grid-template-columns:1fr;}}
+
 .admin-content-card{background:var(--charcoal2);padding:16px;}
 .admin-content-label{font-size:8px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-dk);margin-bottom:8px;display:block;}
 .admin-content-name{font-size:13px;font-weight:600;color:var(--cream);margin-bottom:12px;}
@@ -2622,10 +2634,21 @@ var _supabase = supabase.createClient('https://pzbfwzikctpyszthwpvt.supabase.co'
         <div id="admin-faqs-list" style="margin-top:14px;"><p style="color:var(--cream3);font-size:12px;">Loading&hellip;</p></div>
       </div>
 
-      <!-- Bottle Content Management -->
+      <!-- Releases (master list keyed by VIN-TAGe) -->
       <div class="admin-section">
-        <div class="admin-section-title">Bottle Content — Update Proof &amp; Mash Bill</div>
-        <div id="admin-bottle-cards">Loading...</div>
+        <div class="admin-section-title">Releases &mdash; Master List by VIN-TAGe&#8482;</div>
+        <p style="color:var(--cream3);font-size:12px;line-height:1.6;margin:0 0 12px;">Every release lives here, keyed by its VIN-TAGe code. Adding a release automatically creates its Provenance record and a draft Barrel Story. Set a release to <b>Live</b> to show it in the VIN-TAGe decoder; Planned and Bottled releases stay hidden from the public. Changing a code updates its Provenance and Barrel Story too.</p>
+        <div class="rl-add">
+          <div class="admin-content-label" style="margin-bottom:10px;">Add a Release</div>
+          <div class="rl-add-row">
+            <input class="admin-input" id="rl-new-code" placeholder="VIN-TAGe code, e.g. TIB 27 FS G2 00004">
+            <input class="admin-input" id="rl-new-name" placeholder="Release name (optional)">
+            <select class="admin-input" id="rl-new-status"><option value="planned">Planned</option><option value="bottled">Bottled</option><option value="live">Live</option></select>
+            <button class="admin-save-btn" style="width:auto;margin:0 0 6px;" onclick="adminAddRelease(this)">Add Release</button>
+          </div>
+          <div id="rl-new-msg" style="font-size:11px;color:var(--cream3);"></div>
+        </div>
+        <div id="admin-release-cards">Loading...</div>
       </div>
 
       <!-- Barrel Provenance -->
@@ -3892,7 +3915,7 @@ const BOTTLES = [
  },
  {
   id: 1, series: 'CS', seriesName: 'Collection Series', gen: 'G1',
-  code: 'TIB 26 CS G1 00002', barrel: '00001',
+  code: 'TIB 26 CS G1 00002', barrel: '00002',
   name: 'High Rye Bourbon, Rum Cask Finish',
   whiskey: 'Collection Series',
   img: 'https://raw.githubusercontent.com/throttledinbond/TIB-site/main/CS_G1_Render.png',
@@ -4050,23 +4073,61 @@ const VIN_BARRELS = {
    mashBill:[{k:'C',p:74},{k:'R',p:18},{k:'W',p:0},{k:'MB',p:8}]
  },
  'TIB 26 CS G1 00002': {
-   whiskey:'Collection Series', series:'CS', gen:'G1', barrel:'00001',
+   whiskey:'Collection Series', series:'CS', gen:'G1', barrel:'00002',
    subtitle:'High Rye Bourbon, Rum Cask Finish',
    img:'https://raw.githubusercontent.com/throttledinbond/TIB-site/main/CS_G1_Render.png',
    proof:'108.2', age:'6 Years', origin:'Kentucky',
-   distiller:'Bardstown Bourbon Company', distDate:'12/10/2019',
+   distiller:'Wilderness Trail', distDate:'5/24/2020',
    category:'Single Barrel', bottling:'F26',
    mashBill:[{k:'C',p:64},{k:'R',p:24},{k:'W',p:0},{k:'MB',p:12}]
  }
 };
+
+// ── RELEASES (master list in Supabase, keyed by VIN-TAGe code) ──
+// Public can read live / sold-out releases; the hard-coded entries above are fallbacks if the DB is unreachable.
+var LIVE_CODES = ['TIB 26 FS G1 00001','TIB 26 CS G1 00002'];
+window.RELEASES = [];
+function releaseToBarrel(x) {
+  var p = String(x.id || '').split(' ');
+  var mb = (Array.isArray(x.mash_bill) ? x.mash_bill : []).filter(function (m) { return m && VIN_GRAIN[m.k] && isFinite(+m.p); })
+    .map(function (m) { return { k: m.k, p: +m.p }; });
+  return {
+    whiskey: fbEscape(x.release_name || x.series_name || x.series), series: fbEscape(x.series), gen: fbEscape(x.generation || p[3] || ''),
+    barrel: fbEscape(x.barrel_no || p[4] || ''), subtitle: fbEscape(x.subtitle || ''),
+    img: x.img_url ? safeUrl(x.img_url) : '', proof: fbEscape(x.proof || ''), age: fbEscape(x.age || ''), origin: fbEscape(x.origin || ''),
+    distiller: fbEscape(x.distiller || ''), distDate: fbEscape(x.distilled_date || ''), category: fbEscape(x.category || ''),
+    bottling: fbEscape(x.bottling_code || ''), mashBill: mb, desc: fbEscape(x.description || '')
+  };
+}
+async function loadReleases() {
+  try {
+    var r = await _supabase.from('releases').select('*').in('status', ['live', 'sold_out']).order('sort_order');
+    if (r.error || !r.data || !r.data.length) return;
+    window.RELEASES = r.data;
+    r.data.forEach(function (x) {
+      var b = releaseToBarrel(x);
+      VIN_BARRELS[x.id] = b;
+      if (LIVE_CODES.indexOf(x.id) === -1) LIVE_CODES.push(x.id);
+      if (!VIN_SERIES[x.series] && x.series_name) VIN_SERIES[x.series] = { name: fbEscape(x.series_name), desc: fbEscape(x.subtitle || '') };
+      BOTTLES.forEach(function (bt) {
+        if (bt.code !== x.id) return;
+        ['proof', 'age', 'origin', 'distiller', 'distDate', 'category', 'bottling'].forEach(function (k) { if (b[k]) bt[k] = b[k]; });
+        if (b.desc) bt.desc = b.desc;
+        if (b.img) bt.img = b.img;
+        if (b.subtitle) bt.name = b.subtitle;
+        if (b.mashBill.length) bt.mashBill = b.mashBill;
+      });
+    });
+  } catch (e) {}
+}
+loadReleases();
 
 let vinIsExample = false;
 
 // method tells analytics how the code got into the decoder: pill (sample code chips), scan_camera,
 // scan_upload, archive (story link). Typing + DECODE/Enter is 'typed' (vinDecode's default).
 function vinFill(code, method) {
- var liveCodes = ['TIB 26 FS G1 00001','TIB 26 CS G1 00002'];
- vinIsExample = liveCodes.indexOf(code) === -1;
+ vinIsExample = LIVE_CODES.indexOf(code) === -1;
  document.getElementById('vin-input').value = code;
  vinDecode(method || 'pill');
 }
@@ -5518,7 +5579,7 @@ async function garageLoad() {
   window._storyByCode = {};
   try { var _stRes = await _supabase.from('barrel_stories').select('id, vintage_code'); (_stRes.data||[]).forEach(function(s){ if(s.vintage_code) window._storyByCode[String(s.vintage_code).trim()] = s.id; }); } catch(e){}
   // Live proof from bottle_content so cards reflect admin updates, not the save-time snapshot
-  var bcRes = await _supabase.from('bottle_content').select('id, proof');
+  var bcRes = await _supabase.from('releases').select('id, proof');
   _bottleProofBySeries = {};
   (bcRes.data || []).forEach(function(b){ var s = (b.id||'').split(' ')[2]; if (s) _bottleProofBySeries[s] = b.proof; });
   var filters = document.getElementById('garage-filters');
@@ -5752,7 +5813,7 @@ var ADMIN_SECTIONS=[
   ['Trade','Trade Inquiries','trade'],
   ['Creator Inquiries','Creators','creators'],
   ['Barrel Archive','Barrel Stories','stories'],
-  ['Bottle Content','Bottle Content','bottle'],
+  ['Releases','Releases','bottle'],
   ['Barrel Provenance','Provenance','provenance'],
   ['Registered Users','Users','users'],
   ['Site Feedback','Feedback','feedback'],
@@ -5833,7 +5894,7 @@ async function adminLoad() {
   }
   if (adminTab) adminTab.style.display = '';
   adminInitDashboard();
-  await Promise.all([adminLoadStats(), adminLoadUsers(), adminLoadGarageActivity(), adminLoadBottleContent(), adminLoadProvenance(), adminLoadPendingVerifications(), adminLoadRetailers(), adminLoadFeedback(), adminLoadRequests(), adminLoadStories(), adminLoadFaqs(), adminLoadTradeInquiries(), adminLoadCreatorInquiries(), adminLoadAlerts()]);
+  await Promise.all([adminLoadStats(), adminLoadUsers(), adminLoadGarageActivity(), adminLoadReleases(), adminLoadProvenance(), adminLoadPendingVerifications(), adminLoadRetailers(), adminLoadFeedback(), adminLoadRequests(), adminLoadStories(), adminLoadFaqs(), adminLoadTradeInquiries(), adminLoadCreatorInquiries(), adminLoadAlerts()]);
 }
 
 async function adminLoadStats() {
@@ -6110,50 +6171,107 @@ async function adminLoadGarageActivity() {
   el.innerHTML = html || '<tr><td colspan="5" style="color:var(--charcoal4);text-align:center;">No garage saves yet</td></tr>';
 }
 
-async function adminLoadBottleContent() {
-  var { data } = await _supabase.from('bottle_content').select('*');
-  var el = document.getElementById('admin-bottle-cards');
-  if (!el || !data) return;
-
-  var seriesNames = { FS: 'Founders Select', CS: 'Collection Series' };
-  function bottleDisplayName(id) {
-    var code = (id || '').split(' ')[2]; // "TIB 26 <CODE> G1 00001"
-    return seriesNames[code] || id;
+var _adminReleases = [];
+var RL_STATUSES = [['planned','Planned'],['bottled','Bottled'],['live','Live'],['sold_out','Sold Out'],['archived','Archived']];
+var RL_CODE_RE = /^TIB [0-9]{2} [A-Z]{2} G[0-9]+ [0-9]{5}$/;
+function rlNormCode(v) { return String(v || '').trim().toUpperCase().replace(/\s+/g, ' '); }
+async function adminLoadReleases() {
+  var el = document.getElementById('admin-release-cards'); if (!el) return;
+  var { data, error } = await _supabase.from('releases').select('*').order('sort_order').order('id');
+  if (error) { el.innerHTML = '<p style="color:var(--cream3);font-size:12px;">Could not load releases.</p>'; return; }
+  _adminReleases = data || [];
+  if (!_adminReleases.length) { el.innerHTML = '<p style="color:var(--cream3);font-size:12px;">No releases yet.</p>'; return; }
+  function inp(i, f, label, val, ph) {
+    return '<div><label class="admin-content-label">' + label + '</label><input class="admin-input" id="rl-' + f + '-' + i + '" value="' + fbEscape(val == null ? '' : val) + '"' + (ph ? ' placeholder="' + fbEscape(ph) + '"' : '') + '></div>';
   }
-
-  var html = '<div class="admin-content-form">';
-  data.forEach(function(b) {
+  var html = '<div class="admin-content-form rl-grid">';
+  _adminReleases.forEach(function (r, i) {
+    var mb = {}; (Array.isArray(r.mash_bill) ? r.mash_bill : []).forEach(function (m) { if (m) mb[m.k] = m.p; });
+    var st = RL_STATUSES.filter(function (x) { return x[0] === r.status; })[0];
     html += '<div class="admin-content-card">' +
-      '<span class="admin-content-label">'+b.id+'</span>' +
-      '<div class="admin-content-name">'+bottleDisplayName(b.id)+'</div>' +
-      '<label class="admin-content-label">Proof</label>' +
-      '<input class="admin-input" id="proof-'+b.id+'" value="'+b.proof+'" placeholder="e.g. 111.5">' +
-      '<label class="admin-content-label">Mash Bill</label>' +
-      '<input class="admin-input" id="mash-'+b.id+'" value="'+b.mash_bill+'" placeholder="e.g. 74/18/0/8">' +
-      '<label class="admin-content-label">Bottled Date</label>' +
-      '<input class="admin-input" id="bottled-'+b.id+'" type="date" value="'+(b.bottled_date||'')+'">' +
-      '<button class="admin-save-btn" onclick="adminSaveBottle(\''+b.id+'\')">Save Changes</button>' +
+      '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><span class="admin-content-label" style="margin:0;">' + fbEscape(r.id) + '</span><span class="rl-pill rl-' + fbEscape(r.status) + '">' + (st ? st[1] : fbEscape(r.status)) + '</span></div>' +
+      '<div class="admin-content-name">' + fbEscape(r.release_name || r.series_name || 'Unnamed release') + '</div>' +
+      inp(i, 'code', 'VIN-TAGe Code', r.id) +
+      '<label class="admin-content-label">Status</label><select class="admin-input" id="rl-status-' + i + '">' + RL_STATUSES.map(function (x) { return '<option value="' + x[0] + '"' + (x[0] === r.status ? ' selected' : '') + '>' + x[1] + '</option>'; }).join('') + '</select>' +
+      inp(i, 'name', 'Release Name', r.release_name, 'e.g. Founders Select') +
+      inp(i, 'series_name', 'Series Name', r.series_name, 'e.g. Founders Select') +
+      inp(i, 'subtitle', 'Subtitle / Style', r.subtitle, 'e.g. Kentucky Straight Bourbon Whiskey') +
+      '<div class="rl-two">' + inp(i, 'proof', 'Proof', r.proof, '117.8') + inp(i, 'age', 'Age', r.age, '6 Years') + '</div>' +
+      '<div class="rl-two">' + inp(i, 'distiller', 'Distiller', r.distiller) + inp(i, 'distilled', 'Distilled Date', r.distilled_date, '12/10/2019') + '</div>' +
+      '<div class="rl-two">' + inp(i, 'origin', 'Origin', r.origin, 'Kentucky') + inp(i, 'category', 'Category', r.category, 'Single Barrel') + '</div>' +
+      '<label class="admin-content-label">Mash Bill % (Corn / Rye / Wheat / Malted Barley)</label><div class="rl-four">' +
+        ['C', 'R', 'W', 'MB'].map(function (k) { return '<input class="admin-input" id="rl-mb' + k + '-' + i + '" inputmode="decimal" value="' + fbEscape(mb[k] == null ? '' : mb[k]) + '" placeholder="' + k + '">'; }).join('') + '</div>' +
+      '<div class="rl-two">' + inp(i, 'bottling', 'Bottling Code', r.bottling_code, 'F26') + inp(i, 'sort', 'Sort Order', r.sort_order) + '</div>' +
+      inp(i, 'img', 'Bottle Image URL', r.img_url, 'https://...') +
+      '<label class="admin-content-label">Description</label><textarea class="admin-input" id="rl-desc-' + i + '" rows="4" style="resize:vertical;">' + fbEscape(r.description || '') + '</textarea>' +
+      '<button class="admin-save-btn" onclick="adminSaveRelease(' + i + ', this)">Save Release</button>' +
+      (r.status === 'live' ? '<button class="admin-save-btn rl-ghost" onclick="adminNotifyWishlist(' + i + ', this)">Email Wish List: Now Available</button>' : '') +
+      '<button class="admin-save-btn rl-del" onclick="adminDeleteRelease(' + i + ', this)">Delete Release</button>' +
     '</div>';
   });
-  html += '</div>';
-  el.innerHTML = html;
+  el.innerHTML = html + '</div>';
 }
-
-async function adminSaveBottle(id) {
-  var proof = document.getElementById('proof-'+id).value;
-  var mash = document.getElementById('mash-'+id).value;
-  var release = document.getElementById('release-'+id).value;
-  var { error } = await _supabase.from('bottle_content').update({
-    proof: proof,
-    mash_bill: mash,
-    bottled_date: release || null,
-    updated_at: new Date().toISOString()
-  }).eq('id', id);
-  if (error) { showNotif('Admin', 'Error', 'Could not save changes. Please try again.', 'OK'); return; }
-  var btn = event.target;
+function rlVal(f, i) { var e = document.getElementById('rl-' + f + '-' + i); return e ? e.value.trim() : ''; }
+async function adminSaveRelease(i, btn) {
+  var r = _adminReleases[i]; if (!r) return;
+  var code = rlNormCode(rlVal('code', i));
+  if (!RL_CODE_RE.test(code)) { showNotif('Admin', 'Check the VIN-TAGe code', 'Use the format TIB 26 FS G1 00001.', 'OK'); return; }
+  var mb = ['C', 'R', 'W', 'MB'].map(function (k) { var v = rlVal('mb' + k, i); return v === '' ? null : { k: k, p: parseFloat(v) }; })
+    .filter(function (m) { return m && isFinite(m.p); });
+  var img = rlVal('img', i);
+  if (img && !/^https:\/\//i.test(img)) { showNotif('Admin', 'Check the image URL', 'The image link must start with https://', 'OK'); return; }
+  var parts = code.split(' ');
+  var upd = {
+    id: code, series: parts[2], generation: parts[3], barrel_no: parts[4], status: rlVal('status', i),
+    release_name: rlVal('name', i) || null, series_name: rlVal('series_name', i) || null, subtitle: rlVal('subtitle', i) || null,
+    proof: rlVal('proof', i) || null, age: rlVal('age', i) || null, distiller: rlVal('distiller', i) || null,
+    distilled_date: rlVal('distilled', i) || null, origin: rlVal('origin', i) || null, category: rlVal('category', i) || null,
+    bottling_code: rlVal('bottling', i) || null, sort_order: parseInt(rlVal('sort', i), 10) || 0,
+    img_url: img || null, description: rlVal('desc', i) || null, mash_bill: mb
+  };
+  btn.disabled = true;
+  var { error } = await _supabase.from('releases').update(upd).eq('id', r.id);
+  btn.disabled = false;
+  if (error) { showNotif('Admin', 'Error', 'Could not save this release. ' + (/duplicate/i.test(error.message || '') ? 'That VIN-TAGe code is already used.' : 'Please try again.'), 'OK'); return; }
   btn.textContent = 'Saved ✓';
-  btn.style.background = 'var(--gold-lt)';
-  setTimeout(function(){ btn.textContent = 'Save Changes'; btn.style.background = ''; }, 2000);
+  setTimeout(function () { adminLoadReleases(); adminLoadProvenance(); if (typeof adminLoadStories === 'function') adminLoadStories(); }, 900);
+}
+async function adminAddRelease(btn) {
+  var msg = document.getElementById('rl-new-msg');
+  var code = rlNormCode(document.getElementById('rl-new-code').value);
+  if (!RL_CODE_RE.test(code)) { msg.textContent = 'Use the VIN-TAGe format: TIB 27 FS G2 00004'; return; }
+  var parts = code.split(' ');
+  var name = document.getElementById('rl-new-name').value.trim();
+  var ser = VIN_SERIES[parts[2]];
+  btn.disabled = true;
+  var { error } = await _supabase.from('releases').insert({
+    id: code, series: parts[2], generation: parts[3], barrel_no: parts[4], status: document.getElementById('rl-new-status').value,
+    release_name: name || null, series_name: ser ? ser.name : (name || null), category: 'Single Barrel', sort_order: _adminReleases.length + 1
+  });
+  btn.disabled = false;
+  if (error) { msg.textContent = /duplicate/i.test(error.message || '') ? 'That code already exists.' : 'Could not add the release. Please try again.'; return; }
+  msg.textContent = 'Added ' + code + '. Its Provenance record and a draft Barrel Story were created.';
+  document.getElementById('rl-new-code').value = ''; document.getElementById('rl-new-name').value = '';
+  adminLoadReleases(); adminLoadProvenance(); if (typeof adminLoadStories === 'function') adminLoadStories();
+}
+async function adminDeleteRelease(i, btn) {
+  var r = _adminReleases[i]; if (!r) return;
+  if (!btn.dataset.armed) { btn.dataset.armed = '1'; btn.textContent = 'Click again to delete ' + r.id; setTimeout(function () { if (btn) { delete btn.dataset.armed; btn.textContent = 'Delete Release'; } }, 5000); return; }
+  var { error } = await _supabase.from('releases').delete().eq('id', r.id);
+  if (error) { showNotif('Admin', 'Error', 'Could not delete this release.', 'OK'); return; }
+  adminLoadReleases(); adminLoadProvenance();
+}
+// Wish-list lookup + email sending happen server-side in the brevo-proxy Edge Function (admin-only).
+async function adminNotifyWishlist(i, btn) {
+  var r = _adminReleases[i]; if (!r || r.status !== 'live') return;
+  if (!btn.dataset.armed) { btn.dataset.armed = '1'; btn.textContent = 'Click again to send the emails'; setTimeout(function () { if (btn) { delete btn.dataset.armed; btn.textContent = 'Email Wish List: Now Available'; } }, 5000); return; }
+  btn.disabled = true;
+  try {
+    var { data: res } = await _supabase.functions.invoke('brevo-proxy', { body: { action: 'notify_availability', series: r.series } });
+    var sent = (res && res.sent) || 0;
+    showNotif('Admin', 'Wish List', sent > 0 ? (sent + ' wish list member' + (sent === 1 ? '' : 's') + ' notified.') : 'No one has this release on their wish list yet.', 'OK');
+  } catch (e) { showNotif('Admin', 'Error', 'Could not send the notifications.', 'OK'); }
+  btn.disabled = false; delete btn.dataset.armed; btn.textContent = 'Email Wish List: Now Available';
 }
 
 // ── ADMIN: BARREL PROVENANCE ──
@@ -7428,17 +7546,15 @@ async function garageCheckNotifications() {
   if (!wishItems || wishItems.length === 0) return;
   
   var series = wishItems.map(function(i){ return i.series; });
-  var { data: available } = await _supabase.from('bottle_content')
-    .select('id, available')
-    .eq('available', true)
-    .in('id', wishItems.map(function(i){
-      return 'TIB 26 ' + i.series + ' G1 00001';
-    }));
+  var { data: available } = await _supabase.from('releases')
+    .select('id, series')
+    .eq('status', 'live')
+    .in('series', series);
   
   if (!available || available.length === 0) return;
   
   var availNames = wishItems
-    .filter(function(i){ return available.some(function(a){ return a.id.includes(i.series); }); })
+    .filter(function(i){ return available.some(function(a){ return a.series === i.series; }); })
     .map(function(i){ return i.whiskey_name; });
   
   if (availNames.length > 0) {
@@ -7530,26 +7646,6 @@ async function adminDeleteRetailer(id) {
   adminLoadRetailers();
 }
 
-// Mark bottle as available + send Brevo emails
-async function adminMarkAvailable(bottleId, available) {
-  var { error } = await _supabase.from('bottle_content').update({
-    available: available,
-    available_since: available ? new Date().toISOString() : null
-  }).eq('id', bottleId);
-  if (error) { showNotif('Admin', 'Error', 'Could not update availability.', 'OK'); return; }
-  
-  if (available) {
-    // Wish-list lookup + email sending happen server-side in the brevo-proxy Edge Function
-    // (admin-only, recipients resolved on the server). No secret or recipient list in the client.
-    var series = bottleId.split(' ')[2];
-    try {
-      var { data: res } = await _supabase.functions.invoke('brevo-proxy', { body: { action: 'notify_availability', series: series } });
-      var sent = (res && res.sent) || 0;
-      if (sent > 0) showNotif('Admin', 'Notifications Sent', sent + ' wish list member' + (sent === 1 ? '' : 's') + ' have been notified.', 'OK');
-    } catch (e) { /* non-blocking: availability already updated */ }
-  }
-  adminLoadBottleContent();
-}
 
 
 
