@@ -16,13 +16,18 @@
 (function(){
   if (window.__TIB_SCANNER__) return;   // guard against double-loading
   window.__TIB_SCANNER__ = true;
-  var VER = 'v12';
+  var VER = 'v13';
 
   /* ---------- valid releases (self-contained; the resolver's only data) ---------- */
   var SCAN_CODES = {
     'TIB 26 FS G1 00001': { proof:'117.8', mashBill:[{k:'C',p:74},{k:'R',p:18},{k:'W',p:0},{k:'MB',p:8}] },
     'TIB 26 CS G1 00002': { proof:'108.2', mashBill:[{k:'C',p:64},{k:'R',p:24},{k:'W',p:0},{k:'MB',p:12}] }
   };
+  // TEMPORARY label-test codes; they switch off on their own at midnight ET on Jan 1, 2027.
+  if (Date.now() < Date.parse('2027-01-01T00:00:00-05:00')) {
+    SCAN_CODES['THR 27 FS G1 00003'] = { proof:'', mashBill:[] };
+    SCAN_CODES['THR 27 BF G1 00003'] = { proof:'', mashBill:[] };
+  }
 
   /* ---------- inject styles (hardcoded colors so it works on any page) ---------- */
   var CSS = [

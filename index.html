@@ -4092,6 +4092,25 @@ const VIN_BARRELS = {
 // ── RELEASES (master list in Supabase, keyed by VIN-TAGe code) ──
 // Public can read live / sold-out releases; the hard-coded entries above are fallbacks if the DB is unreachable.
 var LIVE_CODES = ['TIB 26 FS G1 00001','TIB 26 CS G1 00002'];
+// ── TEMPORARY label-test codes (David, Dec 2026). They switch off on their own at midnight ET on Jan 1, 2027.
+// Not in Supabase, can't be saved to a garage. Remove this block once production codes are confirmed.
+var TEST_CODES_UNTIL = Date.parse('2027-01-01T00:00:00-05:00');
+if (Date.now() < TEST_CODES_UNTIL) {
+  VIN_BRANDS['THR'] = 'THROTTLED™';
+  if (!VIN_SERIES['BF']) VIN_SERIES['BF'] = { name: 'Test Release', desc: 'Label test code.' };
+  VIN_BARRELS['THR 27 FS G1 00003'] = {
+    whiskey:'Founders Select', series:'FS', gen:'G1', barrel:'00003', test:true,
+    subtitle:'Kentucky Straight Bourbon Whiskey', img:'https://raw.githubusercontent.com/throttledinbond/TIB-site/main/FS_G1_Render.png',
+    proof:'117.8', age:'6 Years', origin:'Kentucky', distiller:'Bardstown Bourbon Company', distDate:'12/10/2019',
+    category:'Single Barrel', bottling:'PNDG', mashBill:[{k:'C',p:74},{k:'R',p:18},{k:'W',p:0},{k:'MB',p:8}]
+  };
+  VIN_BARRELS['THR 27 BF G1 00003'] = {
+    whiskey:'Test Release', series:'BF', gen:'G1', barrel:'00003', test:true,
+    subtitle:'Label Test', img:'', proof:'TBD', age:'11 Years', origin:'Kentucky', distiller:'', distDate:'',
+    category:'Single Barrel', bottling:'PNDG', mashBill:[{k:'C',p:0},{k:'R',p:0},{k:'W',p:0},{k:'MB',p:0}]
+  };
+  LIVE_CODES.push('THR 27 FS G1 00003', 'THR 27 BF G1 00003');
+}
 window.RELEASES = [];
 function releaseToBarrel(x) {
   var p = String(x.id || '').split(' ');
@@ -4177,10 +4196,10 @@ function vinDecode(method) {
 
  const wm = panel.querySelector('.vin-watermark');
  if (wm) wm.remove();
- if (vinIsExample && barrel) {
+ if ((vinIsExample || barrel.test) && barrel) {
  const w = document.createElement('div');
  w.className = 'vin-watermark';
- w.textContent = 'Example Report';
+ w.textContent = barrel.test ? 'Test Code' : 'Example Report';
  panel.appendChild(w);
  }
 
@@ -4232,10 +4251,10 @@ function vinBuildResult(b, p) {
   </div>
  </div>
  <div class="vin-mash-wrap">${mashAllZero ? '<div class="vin-mash-lbl">Mash Bill</div><div class="vin-mash-bar">' + mash + '</div>' : '<div class="vin-mash-lbl">Mash Bill</div><div class="vin-mash-bar">' + mash + '</div><div class="vin-mash-legend">' + legend + '</div>'}</div>
- <div class="vin-garage-cta">
+ ${b.test ? '<div class="vin-garage-cta"><div class="vin-garage-text"><strong>Label Test Code</strong><br>This VIN-TAGe is for label testing only and can&rsquo;t be saved to a garage.</div></div>' : `<div class="vin-garage-cta">
   <div class="vin-garage-text"><strong>Save to My Garage</strong><br>Log in or create a free account to save this VIN-TAGe to your personal garage.</div>
   <button id="garage-save-btn" class="vin-btn-garage" onclick="_currentUser ? garageSave('${p.brand} ${p.year} ${p.series} ${p.gen} ${p.barrel}','${b.whiskey}','${b.age}','${b.proof}','${b.origin}','${p.series}') : openModal('auth-modal')">${_currentUser ? 'Save to My Garage' : 'Sign In to Save'}</button>
- </div>
+ </div>`}
 </div>`
 
 }
@@ -7898,6 +7917,6 @@ function closeVideoModal() {
 .vin-ocr-status.err{color:#E88A6A;}
 </style>
 <!-- Live camera label scanner -->
-<script src="/vintage-scanner.js?v=12" defer></script>
+<script src="/vintage-scanner.js?v=13" defer></script>
 </body>
 </html>
